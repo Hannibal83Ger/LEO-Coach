@@ -1,0 +1,485 @@
+{
+  "BGK": {
+    "phase": "mb",
+    "en": "Ball-Playing Goalkeeper",
+    "de": "Ballspielender Torwart",
+    "aliases": []
+  },
+  "GK-IP": {
+    "phase": "mb",
+    "en": "Goalkeeper",
+    "de": "Torwart",
+    "aliases": []
+  },
+  "NGK": {
+    "phase": "mb",
+    "en": "No-Nonsense Goalkeeper",
+    "de": "Kompromissloser Torwart",
+    "aliases": []
+  },
+  "GK-OOP": {
+    "phase": "ob",
+    "en": "Goalkeeper",
+    "de": "Torwart",
+    "aliases": []
+  },
+  "LHK": {
+    "phase": "ob",
+    "en": "Line-Holding Goalkeeper",
+    "de": "Linientorwart",
+    "aliases": []
+  },
+  "SK": {
+    "phase": "ob",
+    "en": "Sweeper Keeper",
+    "de": "Libero-Torwart",
+    "aliases": []
+  },
+  "ACB": {
+    "phase": "mb",
+    "en": "Advanced Centre-Back",
+    "de": "Aufrückender Innenverteidiger",
+    "aliases": []
+  },
+  "BCB": {
+    "phase": "mb",
+    "en": "Ball-Playing Centre-Back",
+    "de": "Spielaufbauender Innenverteidiger",
+    "aliases": []
+  },
+  "CB-IP": {
+    "phase": "mb",
+    "en": "Centre-Back",
+    "de": "Innenverteidiger",
+    "aliases": []
+  },
+  "NCB": {
+    "phase": "mb",
+    "en": "No-Nonsense Centre-Back",
+    "de": "Kompromissloser Innenverteidiger",
+    "aliases": []
+  },
+  "OCB": {
+    "phase": "mb",
+    "en": "Overlapping Centre-Back",
+    "de": "Hinterlaufender Halbraumverteidiger",
+    "aliases": []
+  },
+  "WCB-IP": {
+    "phase": "mb",
+    "en": "Wide Centre-Back",
+    "de": "Halbraumverteidiger",
+    "aliases": []
+  },
+  "FB-IP": {
+    "phase": "mb",
+    "en": "Full-Back",
+    "de": "Außenverteidiger",
+    "aliases": []
+  },
+  "IFB": {
+    "phase": "mb",
+    "en": "Inside Full-Back",
+    "de": "Inverser Außenverteidiger",
+    "aliases": []
+  },
+  "IWB": {
+    "phase": "mb",
+    "en": "Inside Wing-Back",
+    "de": "Inverser Flügelverteidiger",
+    "aliases": []
+  },
+  "PWB-IP": {
+    "phase": "mb",
+    "en": "Playmaking Wing-Back",
+    "de": "Spielmachender Flügelverteidiger",
+    "aliases": []
+  },
+  "WB-IP": {
+    "phase": "mb",
+    "en": "Wing-Back",
+    "de": "Flügelverteidiger",
+    "aliases": []
+  },
+  "AWB": {
+    "phase": "mb",
+    "en": "Advanced Wing-Back",
+    "de": "Vorgeschobener Flügelverteidiger",
+    "aliases": []
+  },
+  "CB-OOP": {
+    "phase": "ob",
+    "en": "Centre-Back",
+    "de": "Innenverteidiger",
+    "aliases": []
+  },
+  "CCB": {
+    "phase": "ob",
+    "en": "Covering Centre-Back",
+    "de": "Absichernder Innenverteidiger",
+    "aliases": []
+  },
+  "CWD": {
+    "phase": "ob",
+    "en": "Covering Wide Centre-Back",
+    "de": "Absichernder Halbraumverteidiger",
+    "aliases": []
+  },
+  "SCB": {
+    "phase": "ob",
+    "en": "Stopping Centre-Back",
+    "de": "Stoppender Innenverteidiger",
+    "aliases": []
+  },
+  "SWD": {
+    "phase": "ob",
+    "en": "Stopping Wide Centre-Back",
+    "de": "Stoppender Halbraumverteidiger",
+    "aliases": []
+  },
+  "WCB-OOP": {
+    "phase": "ob",
+    "en": "Wide Centre-Back",
+    "de": "Halbraumverteidiger",
+    "aliases": []
+  },
+  "FB-OOP": {
+    "phase": "ob",
+    "en": "Full-Back",
+    "de": "Außenverteidiger",
+    "aliases": []
+  },
+  "HFB": {
+    "phase": "ob",
+    "en": "Holding Full-Back",
+    "de": "Abwartender Außenverteidiger",
+    "aliases": []
+  },
+  "PFB": {
+    "phase": "ob",
+    "en": "Pressing Full-Back",
+    "de": "Pressender Außenverteidiger",
+    "aliases": []
+  },
+  "HWB": {
+    "phase": "ob",
+    "en": "Holding Wing-Back",
+    "de": "Abwartender Flügelverteidiger",
+    "aliases": []
+  },
+  "PWB-OOP": {
+    "phase": "ob",
+    "en": "Pressing Wing-Back",
+    "de": "Pressender Flügelverteidiger",
+    "aliases": []
+  },
+  "WB-OOP": {
+    "phase": "ob",
+    "en": "Wing-Back",
+    "de": "Flügelverteidiger",
+    "aliases": []
+  },
+  "BBM": {
+    "phase": "mb",
+    "en": "Box-To-Box Midfielder",
+    "de": "Box-to-Box-Spieler",
+    "aliases": []
+  },
+  "BBP": {
+    "phase": "mb",
+    "en": "Box-To-Box Playmaker",
+    "de": "Box-to-Box-Spielmacher",
+    "aliases": []
+  },
+  "DLP": {
+    "phase": "mb",
+    "en": "Deep-Lying Playmaker",
+    "de": "Tiefer Spielmacher",
+    "aliases": []
+  },
+  "DM-IP": {
+    "phase": "mb",
+    "en": "Defensive Midfielder",
+    "de": "Defensiver Mittelfeldspieler",
+    "aliases": []
+  },
+  "HB": {
+    "phase": "mb",
+    "en": "Half Back",
+    "de": "Abkippender Sechser",
+    "aliases": []
+  },
+  "AP": {
+    "phase": "mb",
+    "en": "Advanced Playmaker",
+    "de": "Vorgeschobener Spielmacher",
+    "aliases": []
+  },
+  "AM-IP": {
+    "phase": "mb",
+    "en": "Attacking Midfielder",
+    "de": "Offensiver Mittelfeldspieler",
+    "aliases": []
+  },
+  "CM-IP": {
+    "phase": "mb",
+    "en": "Central Midfielder",
+    "de": "Zentraler Mittelfeldspieler",
+    "aliases": []
+  },
+  "CHM": {
+    "phase": "mb",
+    "en": "Channel Midfielder",
+    "de": "Halbraumspieler",
+    "aliases": []
+  },
+  "MPM": {
+    "phase": "mb",
+    "en": "Midfield Playmaker",
+    "de": "Spielmacher",
+    "aliases": []
+  },
+  "WCM-IP": {
+    "phase": "mb",
+    "en": "Wide Central Midfielder",
+    "de": "Weiter Achter",
+    "aliases": []
+  },
+  "IW": {
+    "phase": "mb",
+    "en": "Inside Winger",
+    "de": "Halbraumflügel",
+    "aliases": [
+      "Inverted Winger",
+      "Half-Space Winger"
+    ]
+  },
+  "PW": {
+    "phase": "mb",
+    "en": "Playmaking Winger",
+    "de": "Äußerer Spielmacher",
+    "aliases": []
+  },
+  "WM": {
+    "phase": "mb",
+    "en": "Wide Midfielder",
+    "de": "Äußerer Mittelfeldspieler",
+    "aliases": []
+  },
+  "W-IP": {
+    "phase": "mb",
+    "en": "Winger",
+    "de": "Flügelspieler",
+    "aliases": []
+  },
+  "DM-OOP": {
+    "phase": "ob",
+    "en": "Defensive Midfielder",
+    "de": "Defensiver Mittelfeldspieler",
+    "aliases": []
+  },
+  "DDM": {
+    "phase": "ob",
+    "en": "Dropping Defensive Midfielder",
+    "de": "Halbverteidiger",
+    "aliases": []
+  },
+  "PDM": {
+    "phase": "ob",
+    "en": "Pressing Defensive Midfielder",
+    "de": "Pressender Sechser",
+    "aliases": []
+  },
+  "SDM": {
+    "phase": "ob",
+    "en": "Screening Defensive Midfielder",
+    "de": "Abschirmender Sechser",
+    "aliases": []
+  },
+  "WDM": {
+    "phase": "ob",
+    "en": "Wide Covering Defensive Midfielder",
+    "de": "Flügelsichernder Sechser",
+    "aliases": []
+  },
+  "CM-OOP": {
+    "phase": "ob",
+    "en": "Central Midfielder",
+    "de": "Zentraler Mittelfeldspieler",
+    "aliases": []
+  },
+  "PCM": {
+    "phase": "ob",
+    "en": "Pressing Central Midfielder",
+    "de": "Pressender Achter",
+    "aliases": []
+  },
+  "SCM": {
+    "phase": "ob",
+    "en": "Screening Central Midfielder",
+    "de": "Abschirmender Achter",
+    "aliases": []
+  },
+  "WCM-OOP": {
+    "phase": "ob",
+    "en": "Wide Covering Central Midfielder",
+    "de": "Flügelsichernder Achter",
+    "aliases": []
+  },
+  "TWM": {
+    "phase": "ob",
+    "en": "Tracking Wide Midfielder",
+    "de": "Mitarbeitender Außenspieler",
+    "aliases": []
+  },
+  "WMF": {
+    "phase": "ob",
+    "en": "Wide Midfielder",
+    "de": "Äußerer Mittelfeldspieler",
+    "aliases": []
+  },
+  "OWM": {
+    "phase": "ob",
+    "en": "Wide Outlet Wide Midfielder",
+    "de": "Äußerer Umschaltspieler",
+    "aliases": []
+  },
+  "FR": {
+    "phase": "mb",
+    "en": "Free Role",
+    "de": "Freigeist",
+    "aliases": []
+  },
+  "SS": {
+    "phase": "mb",
+    "en": "Second Striker",
+    "de": "Zweiter Stürmer",
+    "aliases": []
+  },
+  "IF": {
+    "phase": "mb",
+    "en": "Inside Forward",
+    "de": "Inverser Außenstürmer",
+    "aliases": []
+  },
+  "WFD": {
+    "phase": "mb",
+    "en": "Wide Forward",
+    "de": "Außenstürmer",
+    "aliases": []
+  },
+  "CFD-IP": {
+    "phase": "mb",
+    "en": "Centre Forward",
+    "de": "Mittelstürmer",
+    "aliases": []
+  },
+  "CHF": {
+    "phase": "mb",
+    "en": "Channel Forward",
+    "de": "Halbraumstürmer",
+    "aliases": []
+  },
+  "DLF": {
+    "phase": "mb",
+    "en": "Deep-Lying Forward",
+    "de": "Hängende Spitze",
+    "aliases": [
+      "Deep Lying Forward"
+    ]
+  },
+  "F9": {
+    "phase": "mb",
+    "en": "False Nine",
+    "de": "Falsche Neun",
+    "aliases": []
+  },
+  "P": {
+    "phase": "mb",
+    "en": "Poacher",
+    "de": "Knipser",
+    "aliases": []
+  },
+  "TF": {
+    "phase": "mb",
+    "en": "Target Forward",
+    "de": "Zielspieler",
+    "aliases": [
+      "Target Man"
+    ]
+  },
+  "AM-OOP": {
+    "phase": "ob",
+    "en": "Attacking Midfielder",
+    "de": "Offensiver Mittelfeldspieler",
+    "aliases": []
+  },
+  "OAM": {
+    "phase": "ob",
+    "en": "Central Outlet Attacking Midfielder",
+    "de": "Zentraler Umschaltzehner",
+    "aliases": []
+  },
+  "SAM": {
+    "phase": "ob",
+    "en": "Splitting Outlet Attacking Midfielder",
+    "de": "Ausweichender Umschaltzehner",
+    "aliases": []
+  },
+  "TAM": {
+    "phase": "ob",
+    "en": "Tracking Attacking Midfielder",
+    "de": "Mitarbeitender Zehner",
+    "aliases": []
+  },
+  "IOW": {
+    "phase": "ob",
+    "en": "Inside Outlet Winger",
+    "de": "Inverser Umschaltflügel",
+    "aliases": [
+      "Inverting Outlet Winger"
+    ]
+  },
+  "TW": {
+    "phase": "ob",
+    "en": "Tracking Winger",
+    "de": "Mitarbeitender Flügelspieler",
+    "aliases": []
+  },
+  "WOW": {
+    "phase": "ob",
+    "en": "Wide Outlet Winger",
+    "de": "Umschaltflügel",
+    "aliases": []
+  },
+  "W-OOP": {
+    "phase": "ob",
+    "en": "Winger",
+    "de": "Flügelspieler",
+    "aliases": []
+  },
+  "OCF": {
+    "phase": "ob",
+    "en": "Central Outlet Centre Forward",
+    "de": "Zentraler Umschaltstürmer",
+    "aliases": []
+  },
+  "CFD-OOP": {
+    "phase": "ob",
+    "en": "Centre Forward",
+    "de": "Mittelstürmer",
+    "aliases": []
+  },
+  "SCF": {
+    "phase": "ob",
+    "en": "Splitting Outlet Centre Forward",
+    "de": "Ausweichender Umschaltstürmer",
+    "aliases": []
+  },
+  "TCF": {
+    "phase": "ob",
+    "en": "Tracking Centre Forward",
+    "de": "Mitarbeitender Mittelstürmer",
+    "aliases": []
+  }
+}

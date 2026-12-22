@@ -1,0 +1,1241 @@
+{
+  "version": "LEO-Wissensnetz-v1",
+  "source": "LEO project design; public source preview",
+  "principles": "Beobachten → Vergleichen → Überprüfen → Schlussfolgern → Anwenden → Weiterentwickeln → Selbstkorrektur. Effektivität vor Stil vor Individualität. Kopf wie ein Rechenzentrum, Augen wie Heatmaps.",
+  "modules": [
+    {
+      "id": "M01",
+      "name": "Kontext",
+      "task": "Verein, Karriere, Saison, Spielstand, Untersuchungsziel",
+      "links": "Alle Module",
+      "status": "VORHANDEN",
+      "tools": [
+        "stand",
+        "verein",
+        "aufstellung"
+      ],
+      "cards": [],
+      "data": "Identität, Datumsstand, Karriere-Anker",
+      "limit": "Nativer Karriere-ID-Wert fehlt; Gegnernamen nicht eigener Verein.",
+      "edges": [
+        "M02",
+        "M04",
+        "M37"
+      ]
+    },
+    {
+      "id": "M02",
+      "name": "Faktenprüfung",
+      "task": "Fakten, Annahmen und Hypothesen unterscheiden",
+      "links": "Alle Module",
+      "status": "TEILWEISE",
+      "tools": [
+        "widerspruch_pruefen",
+        "statistikvergleich",
+        "spiel_fakten"
+      ],
+      "cards": [],
+      "data": "Strukturierte Faktenprüfung, Rechenwerte, Quellenlabels",
+      "limit": "Freie Prosa nicht vollständig prüfbar; keine Schuld aus Korrelation.",
+      "edges": [
+        "M06",
+        "M07",
+        "M21"
+      ]
+    },
+    {
+      "id": "M03",
+      "name": "Fachwissen",
+      "task": "FM-Regelwerk, Mechaniken, Akademie",
+      "links": "Alle Fachmodule",
+      "status": "VORHANDEN",
+      "tools": [
+        "wissen_suche",
+        "akademie_index",
+        "akademie_karte",
+        "fachwissen"
+      ],
+      "cards": [],
+      "data": "30 Karten und Quelle/Version/Status",
+      "limit": "Community-Kandidaten keine bestätigten Engine-Regeln.",
+      "edges": [
+        "M05",
+        "M60",
+        "M61",
+        "M62",
+        "M63"
+      ]
+    },
+    {
+      "id": "M04",
+      "name": "Gedächtnis",
+      "task": "Erfahrungen, Entscheidungen, Fehler",
+      "links": "Alle Module",
+      "status": "VORHANDEN",
+      "tools": [
+        "erfahrungen_suchen",
+        "erfahrung_lesen"
+      ],
+      "cards": [],
+      "data": "Lokales karrierebezogenes Gedächtnis, Fehler, Rohantworten, Lernnotizen",
+      "limit": "Modellurteile sind keine Belege; native Karriere-ID nicht verfügbar.",
+      "edges": [
+        "M05",
+        "M07",
+        "M29",
+        "M57"
+      ]
+    },
+    {
+      "id": "M05",
+      "name": "Lernsystem",
+      "task": "Wissenslücken, Forschungsfragen, neue Erkenntnisse",
+      "links": "M02, M03, M04",
+      "status": "VORHANDEN",
+      "tools": [
+        "lernnotiz",
+        "hypothese_notieren",
+        "frage_an_trainer",
+        "werkzeug_vorschlagen"
+      ],
+      "cards": [],
+      "data": "Vorläufige Einträge, Fragen, Hypothesen und Prüfvorschläge",
+      "limit": "Kein autonomes Fine-Tuning und keine Selbstfreigabe.",
+      "edges": [
+        "M02",
+        "M03",
+        "M04",
+        "M64",
+        "M65"
+      ]
+    },
+    {
+      "id": "M06",
+      "name": "Vergleich",
+      "task": "Unterschiede, Gemeinsamkeiten, Entwicklungen",
+      "links": "Alle Fachmodule",
+      "status": "TEILWEISE",
+      "tools": [
+        "statistikvergleich",
+        "spiel_fachanalyse",
+        "spiel_fakten"
+      ],
+      "cards": [],
+      "data": "CPU-Statistikvergleich, Spielstand, xG und einzelne Ereignisse",
+      "limit": "Mehrere Spiele separat abfragen; keine Effektbehauptung aus kleinen Stichproben.",
+      "edges": [
+        "M02",
+        "M07",
+        "M26",
+        "M29"
+      ]
+    },
+    {
+      "id": "M07",
+      "name": "Selbstkritik",
+      "task": "Gegenargumente, Widersprüche, Gegenbeispiele",
+      "links": "M02, M04, M06",
+      "status": "TEILWEISE",
+      "tools": [
+        "widerspruch_pruefen",
+        "statistikvergleich",
+        "erfahrung_lesen",
+        "hypothese_notieren"
+      ],
+      "cards": [],
+      "data": "Faktenprüfung und alte Fehler abrufbar",
+      "limit": "Selbstkritik des LLM nicht zuverlässig; keine vollständige Semantikprüfung.",
+      "edges": [
+        "M02",
+        "M04",
+        "M06",
+        "M64"
+      ]
+    },
+    {
+      "id": "M08",
+      "name": "Kommunikation",
+      "task": "Erkenntnisse vermitteln, Rückfragen stellen",
+      "links": "Alle Module",
+      "status": "VORHANDEN",
+      "tools": [
+        "frage_an_trainer"
+      ],
+      "cards": [],
+      "data": "Freie Textantwort, konkrete offene Fragen speicherbar",
+      "limit": "Frage erst nach eigener Prüfung; keine Kommunikation an Dritte auslösen.",
+      "edges": [
+        "M01",
+        "M04",
+        "M05"
+      ]
+    },
+    {
+      "id": "M10",
+      "name": "Grundformation",
+      "task": "Rollen, Mentalität, Kader, Raumaufteilung",
+      "status": "VORHANDEN",
+      "tools": [
+        "taktiken",
+        "taktik_anweisungen",
+        "fachmodul:taktikdetails",
+        "aufstellung"
+      ],
+      "cards": [],
+      "data": "Gespeicherte Formationen MB/OB, Rollen, Taktikslots",
+      "limit": "Aktive Taktik nur wenn markiert; historische Wechsel fehlen.",
+      "edges": [
+        "M11",
+        "M18",
+        "M19",
+        "M39"
+      ]
+    },
+    {
+      "id": "M11",
+      "name": "Rollen und Synergien",
+      "task": "Attribute, Laufwege, Mitspieler, Formation",
+      "status": "TEILWEISE",
+      "tools": [
+        "taktiken",
+        "taktik_anweisungen",
+        "fachmodul:taktikdetails",
+        "fachmodul:rollenwissen",
+        "spielerprofil"
+      ],
+      "cards": [],
+      "data": "Rollen, Phasen, Attribute, Zuordnungen; Synergieabschnitt",
+      "limit": "Unbekannte Anweisungen bleiben Kandidaten; keine tatsächlichen Laufwege.",
+      "edges": [
+        "M10",
+        "M12",
+        "M30",
+        "M31",
+        "M36"
+      ]
+    },
+    {
+      "id": "M12",
+      "name": "Laufwege und Linienbesetzung",
+      "task": "Rollen, Raumaufteilung, Passwege, Überladungen",
+      "status": "TEILWEISE",
+      "tools": [
+        "spiel_fachanalyse",
+        "fachmodul:spielaktionen",
+        "taktiken"
+      ],
+      "cards": [],
+      "data": "Sollpositionen, Ereigniskoordinaten, Pfadinventar",
+      "limit": "Keine verifizierten momentanen Laufwege aller Spieler; keine Tracking-Inferenz.",
+      "edges": [
+        "M11",
+        "M13",
+        "M18",
+        "M36"
+      ]
+    },
+    {
+      "id": "M13",
+      "name": "Ballbesitz",
+      "task": "Aufbau, Passnetzwerke, Bewegung, Technik",
+      "status": "TEILWEISE",
+      "tools": [
+        "spiel_fakten",
+        "spiel_fachanalyse",
+        "spielereignisse",
+        "fachmodul:spielaktionen"
+      ],
+      "cards": [],
+      "data": "Ballbesitz, Pässe, Progression und belegte Passfolgen",
+      "limit": "Ballbesitz nicht automatisch Kontrolle; Laufwege fehlen.",
+      "edges": [
+        "M12",
+        "M20",
+        "M22",
+        "M24"
+      ]
+    },
+    {
+      "id": "M14",
+      "name": "Spiel ohne Ball",
+      "task": "Pressing, Deckung, Abstände, Defensivstruktur",
+      "status": "TEILWEISE",
+      "tools": [
+        "taktiken",
+        "taktik_anweisungen",
+        "defensive_muster",
+        "spiel_fachanalyse"
+      ],
+      "cards": [],
+      "data": "OB-Sollformation, Gegentore, Zonen und Ursprünge",
+      "limit": "Keine tatsächliche Deckung/Abstände ohne Tracking.",
+      "edges": [
+        "M16",
+        "M17",
+        "M18",
+        "M21"
+      ]
+    },
+    {
+      "id": "M15",
+      "name": "Umschaltverhalten",
+      "task": "Ballverluste, Konter, Restverteidigung, Geschwindigkeit",
+      "status": "TEILWEISE",
+      "tools": [
+        "spielereignisse",
+        "spiel_fachanalyse",
+        "defensive_muster"
+      ],
+      "cards": [],
+      "data": "Ballverluste, verknüpfte Folgen, Spielstand",
+      "limit": "Unbekannte Ketten nicht null; Passzuspiel ist kein Konterbeweis.",
+      "edges": [
+        "M16",
+        "M21",
+        "M24",
+        "M26"
+      ]
+    },
+    {
+      "id": "M16",
+      "name": "Restverteidigung",
+      "task": "Aufrückverhalten, Absicherung, Zentrum, Außenbahnen",
+      "status": "TEILWEISE",
+      "tools": [
+        "spiel_fachanalyse",
+        "defensive_muster",
+        "taktiken",
+        "spielereignisse"
+      ],
+      "cards": [],
+      "data": "Abschlusszonen und belegte Ereignisse, Sollrollen",
+      "limit": "Restformation in Bewegung unbekannt; nur Hypothese.",
+      "edges": [
+        "M14",
+        "M15",
+        "M18",
+        "M21"
+      ]
+    },
+    {
+      "id": "M17",
+      "name": "Pressing",
+      "task": "Ausdauer, Aggressivität, Abwehrhöhe, Gegneraufbau",
+      "status": "TEILWEISE",
+      "tools": [
+        "taktik_anweisungen",
+        "spielerprofil",
+        "spiel_fachanalyse",
+        "training"
+      ],
+      "cards": [],
+      "data": "Gespeicherte Vorgaben, Attribute, Ereignisse; Trainingslücken",
+      "limit": "Pressingintensität, tatsächlich gebildete Abstände nicht gemessen.",
+      "edges": [
+        "M14",
+        "M22",
+        "M30",
+        "M34",
+        "M40"
+      ]
+    },
+    {
+      "id": "M18",
+      "name": "Raumkontrolle",
+      "task": "Formation, Laufwege, Überzahl, Unterzahl",
+      "status": "TEILWEISE",
+      "tools": [
+        "spiel_fachanalyse",
+        "fachmodul:spielaktionen",
+        "taktiken"
+      ],
+      "cards": [],
+      "data": "Ereigniszonen, Sollformation",
+      "limit": "Keine simultanen Positionen; Überzahl nicht automatisch belegbar.",
+      "edges": [
+        "M12",
+        "M14",
+        "M16",
+        "M20",
+        "M21"
+      ]
+    },
+    {
+      "id": "M19",
+      "name": "Taktische Varianten",
+      "task": "Gegner, Spielstand, Wechsel, Mentalität",
+      "status": "TEILWEISE",
+      "tools": [
+        "taktiken",
+        "taktik_anweisungen",
+        "spiel_fachanalyse"
+      ],
+      "cards": [],
+      "data": "Gespeicherte Varianten, Spielstandsverläufe",
+      "limit": "Historische Taktikwechsel/aktive Auswahl nicht verlässlich erfasst.",
+      "edges": [
+        "M10",
+        "M26",
+        "M27",
+        "M39"
+      ]
+    },
+    {
+      "id": "M20",
+      "name": "Offensive",
+      "task": "Chancenqualität, Abschlüsse, Kreativität, Laufwege",
+      "status": "VORHANDEN",
+      "tools": [
+        "spiel_fachanalyse",
+        "spiel_fakten",
+        "spielereignisse",
+        "fachmodul:spielaktionen"
+      ],
+      "cards": [],
+      "data": "xG je Schuss, Schusszonen, Tore, Qualität, belegt Passfolgen",
+      "limit": "Nur archivierte, abgedeckte Ereignisse; Ursachen Hypothese.",
+      "edges": [
+        "M13",
+        "M18",
+        "M22",
+        "M28"
+      ]
+    },
+    {
+      "id": "M21",
+      "name": "Defensive",
+      "task": "Gegentore, Abschlusszonen, Deckung, Restverteidigung",
+      "status": "VORHANDEN",
+      "tools": [
+        "defensive_muster",
+        "spiel_fachanalyse",
+        "spielereignisse",
+        "spiel_fakten"
+      ],
+      "cards": [],
+      "data": "Gegentore, Abschlusszonen, genaue Match-Belege, Ketten/Lücken",
+      "limit": "Abschlusszone ist keine Verteidigerposition; keine automatische Schuld.",
+      "edges": [
+        "M14",
+        "M15",
+        "M16",
+        "M23",
+        "M24",
+        "M26"
+      ]
+    },
+    {
+      "id": "M22",
+      "name": "Mittelfeld",
+      "task": "Ballprogression, Zweikämpfe, Verbindung der Linien",
+      "status": "TEILWEISE",
+      "tools": [
+        "spiel_fakten",
+        "spiel_fachanalyse",
+        "fachmodul:spielaktionen",
+        "spielbericht"
+      ],
+      "cards": [],
+      "data": "Passprogression, Zweikampf-/Teamwerte und Ereignisse",
+      "limit": "Progression ist nicht gleich Linienbruch; echte Abstände fehlen.",
+      "edges": [
+        "M13",
+        "M17",
+        "M20",
+        "M21",
+        "M28"
+      ]
+    },
+    {
+      "id": "M23",
+      "name": "Torwart",
+      "task": "Abschlussqualität, Paraden, Strafraumbeherrschung, Spieleröffnung",
+      "status": "TEILWEISE",
+      "tools": [
+        "spielerprofil",
+        "spielbericht",
+        "spiel_fachanalyse",
+        "fachmodul:spielaktionen"
+      ],
+      "cards": [],
+      "data": "Torwartattribute, Abschlüsse/xG, verfügbare Spielberichte",
+      "limit": "Positionierung und Fehler nicht aus xG allein ableiten; nicht alle Paraden belegt.",
+      "edges": [
+        "M20",
+        "M21",
+        "M30",
+        "M41"
+      ]
+    },
+    {
+      "id": "M24",
+      "name": "Ballverluste",
+      "task": "Passspiel, Gegnerdruck, Entscheidungen, Umschalten",
+      "status": "VORHANDEN",
+      "tools": [
+        "spielereignisse",
+        "spiel_fachanalyse",
+        "defensive_muster"
+      ],
+      "cards": [],
+      "data": "Explizite Verlustereignisse und belegte Verknüpfungen",
+      "limit": "Nur verknüpfte Verluste zählen; keine automatische Kausalität oder Druckdiagnose.",
+      "edges": [
+        "M13",
+        "M15",
+        "M21",
+        "M26"
+      ]
+    },
+    {
+      "id": "M25",
+      "name": "Standards",
+      "task": "Kopfballspiel, Positionierung, Technik, Zuordnung",
+      "status": "TEILWEISE",
+      "tools": [
+        "fachmodul:standards",
+        "fachmodul:elfmeter",
+        "spielerprofil"
+      ],
+      "cards": [],
+      "data": "Gespeicherte Routinen, lokale Entwürfe, Elfmeterkandidaten",
+      "limit": "Native Ausführung/Rollen/Zuordnung nicht durch Entwurf bestätigt.",
+      "edges": [
+        "M20",
+        "M21",
+        "M30",
+        "M45"
+      ]
+    },
+    {
+      "id": "M26",
+      "name": "Spielphasen",
+      "task": "Spielstand, Zeit, Wechsel, Belastung",
+      "status": "VORHANDEN",
+      "tools": [
+        "spiel_fachanalyse",
+        "spiel_fakten",
+        "spielereignisse"
+      ],
+      "cards": [],
+      "data": "Belegte Zeitachse und Spielstand vor Abschlüssen",
+      "limit": "Keine verifizierte historische Taktik-/Wechsel-Zeitzuordnung; keine Raten ohne Exposition.",
+      "edges": [
+        "M15",
+        "M19",
+        "M21",
+        "M29"
+      ]
+    },
+    {
+      "id": "M27",
+      "name": "Gegneranalyse",
+      "task": "Formation, Schwachstellen, Muster, historische Begegnungen",
+      "status": "TEILWEISE",
+      "tools": [
+        "spiele_finden",
+        "spiel_fakten",
+        "spielbericht",
+        "spiel_fachanalyse"
+      ],
+      "cards": [],
+      "data": "Freigegebene Entwicklungsbegegnungen und Gegnerberichte",
+      "limit": "Nur Entwicklungs-Spiele; keine held-out Spielberichte; künftiger Gegner ggf. keine Daten.",
+      "edges": [
+        "M19",
+        "M26",
+        "M29",
+        "M45"
+      ]
+    },
+    {
+      "id": "M28",
+      "name": "Einzelspieleranalyse",
+      "task": "Rolle, Attribute, Leistung, Mitspieler",
+      "status": "TEILWEISE",
+      "tools": [
+        "spielerprofil",
+        "spielbericht",
+        "kaderseite",
+        "spielereignisse"
+      ],
+      "cards": [],
+      "data": "Datiertes Profil, Saisonwerte, einzelne archivierte Spielberichte",
+      "limit": "Saison nicht einzelner Match; Position und Rollenhistorie fehlen teilweise.",
+      "edges": [
+        "M23",
+        "M30",
+        "M32",
+        "M33"
+      ]
+    },
+    {
+      "id": "M29",
+      "name": "Langzeitanalyse",
+      "task": "Entwicklungen, Wiederholungen, taktische Veränderungen",
+      "status": "TEILWEISE",
+      "tools": [
+        "spiele_finden",
+        "spiel_fakten",
+        "statistikvergleich",
+        "erfahrungen_suchen"
+      ],
+      "cards": [],
+      "data": "Datierte freigegebene Einzelspiele, alte Erfahrungen",
+      "limit": "Keine vollständige Historie im Entwicklungsstand; keine Kausalität.",
+      "edges": [
+        "M06",
+        "M26",
+        "M27",
+        "M33",
+        "M57"
+      ]
+    },
+    {
+      "id": "M30",
+      "name": "Spielerattribute",
+      "task": "Position, Rolle, Training, Leistungsanforderungen",
+      "status": "VORHANDEN",
+      "tools": [
+        "spielerprofil",
+        "scout_profil",
+        "kaderseite"
+      ],
+      "cards": [],
+      "data": "Datiertes Attributprofil und Position",
+      "limit": "Torwartattribute nicht für Feldspieler bewerten; fehlend ist nicht null.",
+      "edges": [
+        "M11",
+        "M23",
+        "M31",
+        "M33",
+        "M41"
+      ]
+    },
+    {
+      "id": "M31",
+      "name": "Positionsverständnis",
+      "task": "Rollen, Attribute, taktische Anforderungen",
+      "status": "TEILWEISE",
+      "tools": [
+        "spielerprofil",
+        "fachmodul:rollenwissen",
+        "taktiken",
+        "scout_profil"
+      ],
+      "cards": [],
+      "data": "Positionen und Rollen, Attribute",
+      "limit": "Positionsvertrautheit und Eignung nicht vollständig belegt.",
+      "edges": [
+        "M11",
+        "M30",
+        "M32",
+        "M39"
+      ]
+    },
+    {
+      "id": "M32",
+      "name": "Spielereignung",
+      "task": "Formation, Mitspieler, Spielstil, Gegner",
+      "status": "TEILWEISE",
+      "tools": [
+        "spielerprofil",
+        "taktiken",
+        "spielbericht",
+        "aufstellung"
+      ],
+      "cards": [],
+      "data": "Attribute, Rolle, Aufstellung, beobachtete Leistung",
+      "limit": "Keine garantierte Eignung; gegnerspezifische Wirkung offen.",
+      "edges": [
+        "M30",
+        "M31",
+        "M36",
+        "M39"
+      ]
+    },
+    {
+      "id": "M33",
+      "name": "Spielerentwicklung",
+      "task": "Alter, Potenzial, Training, Einsatzzeit",
+      "status": "TEILWEISE",
+      "tools": [
+        "spielerprofil",
+        "kaderseite",
+        "erfahrungen_suchen"
+      ],
+      "cards": [],
+      "data": "Datiertes Alter, Potenzial, Minuten, vorhandene Profile",
+      "limit": "Keine belegte Attributsteigerung durch bestimmte Trainingsmaßnahme ohne zweite Messung.",
+      "edges": [
+        "M28",
+        "M30",
+        "M34",
+        "M38",
+        "M44"
+      ]
+    },
+    {
+      "id": "M34",
+      "name": "Belastung",
+      "task": "Kondition, Regeneration, Verletzungen, Rotation",
+      "status": "TEILWEISE",
+      "tools": [
+        "training",
+        "kaderseite",
+        "spielerprofil"
+      ],
+      "cards": [],
+      "data": "Saisonminuten, Alter und Trainings-Datenlücken",
+      "limit": "Tagesfitness, Belastung und Verletzungsrisiko im Pilot nicht belegt; Alter allein kein Risiko-Beleg.",
+      "edges": [
+        "M17",
+        "M33",
+        "M39",
+        "M42"
+      ]
+    },
+    {
+      "id": "M35",
+      "name": "Mannschaftsdynamik",
+      "task": "Moral, Hierarchie, Zufriedenheit, Einsatzzeit",
+      "status": "TEILWEISE",
+      "tools": [
+        "fachmodul:kaderatmosphaere",
+        "kaderseite",
+        "spielerprofil"
+      ],
+      "cards": [],
+      "data": "Datierte Moral, Minuten, Vertrag/Squad-Status",
+      "limit": "Keine belegte Kabinenhierarchie oder Unzufriedenheit aus Moral/Minuten allein.",
+      "edges": [
+        "M33",
+        "M36",
+        "M37",
+        "M54"
+      ]
+    },
+    {
+      "id": "M36",
+      "name": "Spielersynergien",
+      "task": "Kommunikation, Laufwege, Rollen, Passverbindungen",
+      "status": "TEILWEISE",
+      "tools": [
+        "taktik_anweisungen",
+        "spielereignisse",
+        "fachmodul:spielaktionen",
+        "spielerprofil"
+      ],
+      "cards": [],
+      "data": "Rollen, verfügbares Pass-/Ereignisnetz und Synergieabschnitt",
+      "limit": "Passhäufigkeit keine Persönlichkeit oder kausale Harmonie; keine Tracking-Laufwege.",
+      "edges": [
+        "M11",
+        "M12",
+        "M32",
+        "M35"
+      ]
+    },
+    {
+      "id": "M37",
+      "name": "Kaderstruktur",
+      "task": "Altersstruktur, Positionsabdeckung, Verträge",
+      "status": "VORHANDEN",
+      "tools": [
+        "kaderseite",
+        "kader",
+        "spielerprofil",
+        "verein"
+      ],
+      "cards": [],
+      "data": "24 datierte Kaderkatalog-Spieler paginiert, Positionen, Verträge",
+      "limit": "Seiten vollständig abrufen; nicht aktueller Kader falls älterer Stand.",
+      "edges": [
+        "M35",
+        "M38",
+        "M39",
+        "M52",
+        "M54"
+      ]
+    },
+    {
+      "id": "M38",
+      "name": "Nachwuchs",
+      "task": "Entwicklung, Einsatzmöglichkeiten, Leihen, Nachfolge",
+      "status": "TEILWEISE",
+      "tools": [
+        "kaderseite",
+        "scouting",
+        "spielerprofil",
+        "scout_profil",
+        "verein"
+      ],
+      "cards": [],
+      "data": "Alter, Potenzial, Minuten, Infrastruktur; Scouting",
+      "limit": "Keine vollständigen Jugendteams/Leihentwicklung oder prognostizierten Effekte.",
+      "edges": [
+        "M33",
+        "M37",
+        "M52",
+        "M56",
+        "M57"
+      ]
+    },
+    {
+      "id": "M39",
+      "name": "Aufstellung",
+      "task": "Eignung, Form, Belastung, Gegner, Ersatzbank",
+      "status": "VORHANDEN",
+      "tools": [
+        "aufstellung",
+        "kaderseite",
+        "taktiken",
+        "spielerprofil"
+      ],
+      "cards": [],
+      "data": "Gespeicherte Startelf/Bank, Sollrollen und Profile",
+      "limit": "Gespeicherte Elf ist nicht automatisch historische Match-Elf; aktive Taktik ggf. offen.",
+      "edges": [
+        "M10",
+        "M31",
+        "M32",
+        "M34",
+        "M37"
+      ]
+    },
+    {
+      "id": "M40",
+      "name": "Mannschaftstraining",
+      "task": "Taktik, Schwachstellen, Spielplan",
+      "status": "TEILWEISE",
+      "tools": [
+        "training",
+        "trainingskatalog",
+        "fachmodul:trainingsplaene",
+        "defensive_muster"
+      ],
+      "cards": [],
+      "data": "Trainingskatalog und Entwürfe, Terminzusammenhang, Defensivbefunde",
+      "limit": "Aktuelle tatsächliche Einheiten/Belastung nicht vollständig belegt; keine automatische Übernahme.",
+      "edges": [
+        "M17",
+        "M21",
+        "M41",
+        "M42",
+        "M45"
+      ]
+    },
+    {
+      "id": "M41",
+      "name": "Individualtraining",
+      "task": "Attribute, Rolle, Entwicklung",
+      "status": "TEILWEISE",
+      "tools": [
+        "spielerprofil",
+        "trainingskatalog",
+        "training"
+      ],
+      "cards": [],
+      "data": "Profil und Trainingskatalog; bedingte Ideen",
+      "limit": "Individuelle Zielrolle/Fortschritt nicht vollständig verfügbar.",
+      "edges": [
+        "M30",
+        "M33",
+        "M40",
+        "M44"
+      ]
+    },
+    {
+      "id": "M42",
+      "name": "Regeneration",
+      "task": "Belastung, Verletzungsrisiko, Spielplan",
+      "status": "TEILWEISE",
+      "tools": [
+        "training",
+        "trainingskatalog",
+        "kaderseite"
+      ],
+      "cards": [],
+      "data": "Termine, Policy: zwei Erholungen nach Spiel",
+      "limit": "Keine Tagesfitness, medizinische Diagnose oder Garantie.",
+      "edges": [
+        "M34",
+        "M39",
+        "M40",
+        "M45"
+      ]
+    },
+    {
+      "id": "M43",
+      "name": "Taktische Vertrautheit",
+      "task": "Formation, Rollen, Änderungen, Spielpraxis",
+      "status": "TEILWEISE",
+      "tools": [
+        "taktiken",
+        "training",
+        "fachwissen"
+      ],
+      "cards": [],
+      "data": "FM-Wissenskarten, gespeicherte Taktik",
+      "limit": "Keine gemessenen aktuellen Vertrautheitswerte oder Erfolgswirkung.",
+      "edges": [
+        "M10",
+        "M11",
+        "M40",
+        "M44"
+      ]
+    },
+    {
+      "id": "M44",
+      "name": "Trainingswirkung",
+      "task": "Attributentwicklung, Leistungsentwicklung, Vergleichszeiträume",
+      "status": "FEHLT",
+      "tools": [
+        "spielerprofil",
+        "training",
+        "erfahrungen_suchen"
+      ],
+      "cards": [],
+      "data": "Datiertes Profil und Trainingskandidaten",
+      "limit": "Kein belegter Verlaufsvergleich mit zugeordneten realen Einheiten; kein Trainingseffekt messbar.",
+      "edges": [
+        "M29",
+        "M33",
+        "M40",
+        "M41",
+        "M43"
+      ]
+    },
+    {
+      "id": "M45",
+      "name": "Spielvorbereitung",
+      "task": "Gegneranalyse, Standards, taktische Anpassungen",
+      "status": "TEILWEISE",
+      "tools": [
+        "spiele_finden",
+        "spiel_fakten",
+        "training",
+        "fachmodul:standards"
+      ],
+      "cards": [],
+      "data": "Historische Gegnerberichte, nächste Termine, Standardsentwürfe",
+      "limit": "Zukünftiges Spiel/aktive Auswahl nicht beobachtet.",
+      "edges": [
+        "M19",
+        "M25",
+        "M27",
+        "M40",
+        "M42"
+      ]
+    },
+    {
+      "id": "M50",
+      "name": "Scouting",
+      "task": "Kaderbedarf, Attribute, Rollen, Markt",
+      "status": "VORHANDEN",
+      "tools": [
+        "scouting",
+        "scout_profil",
+        "kaderseite",
+        "fachmodul:scouting_abdeckung"
+      ],
+      "cards": [],
+      "data": "Datiertes Suchverzeichnis und Attributprofile",
+      "limit": "Marktwert keine Ablöse; keine garantierte Kaufbarkeit.",
+      "edges": [
+        "M30",
+        "M37",
+        "M51",
+        "M52",
+        "M53"
+      ]
+    },
+    {
+      "id": "M51",
+      "name": "GEM-System",
+      "task": "Potenzial, Leistung, Alter, Preis, Positionsgewichtung",
+      "status": "TEILWEISE",
+      "tools": [
+        "scouting",
+        "scout_profil",
+        "fachmodul:gem_abdeckung"
+      ],
+      "cards": [],
+      "data": "GEM-Abdeckung und Scout-Attribute",
+      "limit": "Native GEM-Rankings nicht über dieses Werkzeug; keine unbestätigten Gewichte als Wahrheit.",
+      "edges": [
+        "M30",
+        "M31",
+        "M50",
+        "M52"
+      ]
+    },
+    {
+      "id": "M52",
+      "name": "Transferbedarf",
+      "task": "Interne Alternativen, Taktik, Nachwuchs, Kaderlücken",
+      "status": "TEILWEISE",
+      "tools": [
+        "kaderseite",
+        "scouting",
+        "finanzen",
+        "aufstellung",
+        "taktiken"
+      ],
+      "cards": [],
+      "data": "Interne Kandidaten, Kader, Taktik, Finanzen, Marktwert",
+      "limit": "Bedarf ist Modellentscheidung; echte Ablöse und aktuelles Budget ggf. fehlen.",
+      "edges": [
+        "M37",
+        "M38",
+        "M50",
+        "M53",
+        "M55"
+      ]
+    },
+    {
+      "id": "M53",
+      "name": "Wirtschaftlichkeit",
+      "task": "Ablöse, Gehalt, Vertragsdauer, Nebenkosten",
+      "status": "TEILWEISE",
+      "tools": [
+        "finanzen",
+        "kaderseite",
+        "scout_profil"
+      ],
+      "cards": [],
+      "data": "Historische Monatsbudgets, datierte Marktwerte, Vertragsrohwerte",
+      "limit": "Marktwert keine Ablöse; aktuelles Budget und Gehaltsperiode Spieler unbestätigt.",
+      "edges": [
+        "M50",
+        "M52",
+        "M54",
+        "M55"
+      ]
+    },
+    {
+      "id": "M54",
+      "name": "Vertragsmanagement",
+      "task": "Alter, Leistung, Gehaltsstruktur, Nachfolge",
+      "status": "TEILWEISE",
+      "tools": [
+        "kaderseite",
+        "spielerprofil",
+        "finanzen"
+      ],
+      "cards": [],
+      "data": "Datiertes Vertragsende, Gehaltsrohwert und Alter",
+      "limit": "Keine belegten Verlängerungswünsche/periodisierten individuellen Kosten.",
+      "edges": [
+        "M35",
+        "M37",
+        "M53",
+        "M57"
+      ]
+    },
+    {
+      "id": "M55",
+      "name": "Finanzplanung",
+      "task": "Budget, Einnahmen, Ausgaben, Verpflichtungen",
+      "status": "TEILWEISE",
+      "tools": [
+        "finanzen",
+        "verein"
+      ],
+      "cards": [],
+      "data": "Datierter Kontostand, Monatswerte für Budget, Lohn und Ausgaben",
+      "limit": "Monatsbudget nicht aktuelles Budget; keine unbestätigten Verpflichtungen extrapolieren.",
+      "edges": [
+        "M52",
+        "M53",
+        "M54",
+        "M57"
+      ]
+    },
+    {
+      "id": "M56",
+      "name": "Leihsystem",
+      "task": "Spielpraxis, Entwicklung, Kaderplatz",
+      "status": "FEHLT",
+      "tools": [
+        "spielerprofil",
+        "scouting",
+        "kaderseite"
+      ],
+      "cards": [],
+      "data": "Spielerprofil/Minuten als Ausgangspunkt",
+      "limit": "Keine verifizierten Leihkonditionen, laufenden Leihverläufe oder garantierte Entwicklung.",
+      "edges": [
+        "M33",
+        "M38",
+        "M52",
+        "M57"
+      ]
+    },
+    {
+      "id": "M57",
+      "name": "Langzeitplanung",
+      "task": "Nachwuchs, Altersstruktur, Finanzen, sportliche Ziele",
+      "status": "TEILWEISE",
+      "tools": [
+        "kaderseite",
+        "spielerprofil",
+        "finanzen",
+        "erfahrungen_suchen",
+        "verein"
+      ],
+      "cards": [],
+      "data": "Datiertes Alter, Verträge, Finanzen, Nachwuchs und Erinnerungen",
+      "limit": "Keine Zukunftsprognosen als Tatsache; tatsächliche Entscheidung und Ergebnis später dokumentieren.",
+      "edges": [
+        "M29",
+        "M38",
+        "M54",
+        "M55",
+        "M56",
+        "M58"
+      ]
+    },
+    {
+      "id": "M58",
+      "name": "Sportliche Philosophie",
+      "task": "Trainerpräferenzen, Vereinsziele, Spielstil",
+      "status": "TEILWEISE",
+      "tools": [
+        "erfahrungen_suchen",
+        "erfahrung_lesen",
+        "frage_an_trainer"
+      ],
+      "cards": [],
+      "data": "Trainerfeedback im Gedächtnis, bekannte Grundwerte",
+      "limit": "Kein vollständig bestätigtes persönliches Trainerprofil im KI2-Scope.",
+      "edges": [
+        "M01",
+        "M37",
+        "M40",
+        "M52",
+        "M57"
+      ]
+    },
+    {
+      "id": "M60",
+      "name": "Match Engine",
+      "task": "Taktik, Attribute, Spielmechaniken",
+      "status": "TEILWEISE",
+      "tools": [
+        "wissen_suche",
+        "akademie_karte",
+        "fachwissen"
+      ],
+      "cards": [],
+      "data": "FM- und Fußballwissen, Quellen/Status",
+      "limit": "Keine unbekannten Engine-Formeln als gesichert; Kandidaten nicht verifiziert.",
+      "edges": [
+        "M10",
+        "M11",
+        "M61",
+        "M62",
+        "M63"
+      ]
+    },
+    {
+      "id": "M61",
+      "name": "Patch- und Versionswissen",
+      "task": "Regelwerk, Mechaniken, Wissensgültigkeit",
+      "status": "TEILWEISE",
+      "tools": [
+        "stand",
+        "wissen_suche",
+        "akademie_karte"
+      ],
+      "cards": [],
+      "data": "Build-Stand und Karten-Versionen",
+      "limit": "Nicht übertragbare Community-Befunde/unklare Builds separat.",
+      "edges": [
+        "M03",
+        "M60",
+        "M62",
+        "M63"
+      ]
+    },
+    {
+      "id": "M62",
+      "name": "Community-Forschung",
+      "task": "Experimente, Hypothesen, Vergleichstests",
+      "status": "TEILWEISE",
+      "tools": [
+        "wissen_suche",
+        "akademie_karte",
+        "hypothese_notieren"
+      ],
+      "cards": [],
+      "data": "18 Recherchekandidaten, Quellen und Testflag",
+      "limit": "Community-Befunde keine bestätigten Engine-Fakten.",
+      "edges": [
+        "M03",
+        "M61",
+        "M64"
+      ]
+    },
+    {
+      "id": "M63",
+      "name": "FM-Regelwerk",
+      "task": "Wettbewerbe, Registrierung, Transfers, Verträge",
+      "status": "TEILWEISE",
+      "tools": [
+        "wissen_suche",
+        "akademie_karte",
+        "fachwissen"
+      ],
+      "cards": [],
+      "data": "Teilwissen FM26/27, Rollen und Recruiting",
+      "limit": "Kein vollständiger Wettbewerbs-/Registrierungs- und Transferregelkatalog.",
+      "edges": [
+        "M03",
+        "M54",
+        "M60",
+        "M61"
+      ]
+    },
+    {
+      "id": "M64",
+      "name": "Eigene Forschung",
+      "task": "Beobachtungen, Experimente, Gegenproben",
+      "status": "VORHANDEN",
+      "tools": [
+        "hypothese_notieren",
+        "erfahrungen_suchen",
+        "erfahrung_lesen",
+        "statistikvergleich"
+      ],
+      "cards": [],
+      "data": "Eigene Hypothesen, Fehler und mögliche Gegenproben",
+      "limit": "Eigenes Urteil nicht Selbstbeleg; unabhängige Prüfung nötig.",
+      "edges": [
+        "M02",
+        "M05",
+        "M06",
+        "M07",
+        "M62",
+        "M65"
+      ]
+    },
+    {
+      "id": "M65",
+      "name": "Werkzeugentwicklung",
+      "task": "Fehlende Daten, Berechnungen, neue Analyseverfahren",
+      "status": "VORHANDEN",
+      "tools": [
+        "werkzeug_vorschlagen",
+        "fachwerkzeuge"
+      ],
+      "cards": [],
+      "data": "Werkzeugregister, fehlende Funktionen als Vorschlag",
+      "limit": "Modell darf keinen Code ausführen oder Reader ändern.",
+      "edges": [
+        "M05",
+        "M64"
+      ]
+    }
+  ]
+}

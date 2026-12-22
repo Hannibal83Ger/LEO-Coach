@@ -1,0 +1,5 @@
+{
+  "version": "public-preview",
+  "cards": [],
+  "note": "Source-separated research database is a local dependency; raw external datasets are not included."
+}

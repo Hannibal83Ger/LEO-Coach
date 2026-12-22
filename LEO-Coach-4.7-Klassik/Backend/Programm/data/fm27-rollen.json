@@ -1,0 +1,2603 @@
+{
+  "meta": {
+    "game": "FM27",
+    "checked": "2026-12-13",
+    "data_revision": 7,
+    "source": "https://github.com/ElectroHugin/FM-Player-Analyzer/blob/main/docs/IMPORT-FM27.md",
+    "source_data": "https://github.com/ElectroHugin/FM-Player-Analyzer/blob/main/desktop/src/app/resources/definitions_fm27.json",
+    "cross_check": "https://fm27database.wiki/roles/",
+    "notes": "Namen, Einsatzpositionen und Attributsätze: Ingame-Transkription. Aufgabentags und Erklärungen sind LEO-Einordnung, kein Score der Engine. IDs tragen die Phase bei mehrdeutigen Kürzeln.",
+    "localization": "https://fm27database.wiki/de/roles/"
+  },
+  "roles": [
+    {
+      "key": "BGK",
+      "phase": "ip",
+      "name": "Ball-Playing Goalkeeper",
+      "group": "Goalkeepers",
+      "positions": [
+        "gk"
+      ],
+      "key_attributes": [
+        "aerial_reach",
+        "command_of_area",
+        "communication",
+        "handling",
+        "kicking",
+        "reflexes",
+        "concentration",
+        "positioning",
+        "agility"
+      ],
+      "preferred_attributes": [
+        "eccentricity",
+        "one_on_ones",
+        "passing",
+        "throwing",
+        "anticipation",
+        "composure",
+        "decisions"
+      ],
+      "tasks": [
+        "aufbau"
+      ],
+      "leo_interpretation": "Als zusätzliche kurze Aufbaustation nutzen, wenn Anspielwinkel und Ruhe am Ball reichen.",
+      "name_de": "Ballspielender Torwart"
+    },
+    {
+      "key": "GK-IP",
+      "phase": "ip",
+      "name": "Goalkeeper",
+      "group": "Goalkeepers",
+      "positions": [
+        "gk"
+      ],
+      "key_attributes": [
+        "aerial_reach",
+        "command_of_area",
+        "communication",
+        "handling",
+        "reflexes",
+        "concentration",
+        "positioning",
+        "agility"
+      ],
+      "preferred_attributes": [
+        "kicking",
+        "one_on_ones",
+        "throwing",
+        "anticipation",
+        "decisions"
+      ],
+      "tasks": [
+        "tor"
+      ],
+      "leo_interpretation": "Sichere Standardlösung; kurze und lange Optionen richten sich nach dem Mannschaftsplan.",
+      "name_de": "Torwart"
+    },
+    {
+      "key": "NGK",
+      "phase": "ip",
+      "name": "No-Nonsense Goalkeeper",
+      "group": "Goalkeepers",
+      "positions": [
+        "gk"
+      ],
+      "key_attributes": [
+        "aerial_reach",
+        "command_of_area",
+        "communication",
+        "handling",
+        "reflexes",
+        "concentration",
+        "positioning",
+        "agility"
+      ],
+      "preferred_attributes": [
+        "one_on_ones",
+        "anticipation",
+        "decisions"
+      ],
+      "tasks": [
+        "sicherheit"
+      ],
+      "leo_interpretation": "Unter Druck zuerst klären, statt den Aufbau am eigenen Tor zu erzwingen.",
+      "name_de": "Kompromissloser Torwart"
+    },
+    {
+      "key": "GK-OOP",
+      "phase": "oop",
+      "name": "Goalkeeper",
+      "group": "Goalkeepers",
+      "positions": [
+        "gk"
+      ],
+      "key_attributes": [
+        "aerial_reach",
+        "command_of_area",
+        "communication",
+        "handling",
+        "reflexes",
+        "concentration",
+        "positioning",
+        "agility"
+      ],
+      "preferred_attributes": [
+        "one_on_ones",
+        "rushing_out",
+        "anticipation",
+        "decisions"
+      ],
+      "tasks": [
+        "tor"
+      ],
+      "leo_interpretation": "Reguläre Torverteidigung; Verhalten am Raum und zur Abwehrlinie beobachten.",
+      "name_de": "Torwart"
+    },
+    {
+      "key": "LHK",
+      "phase": "oop",
+      "name": "Line-Holding Goalkeeper",
+      "group": "Goalkeepers",
+      "positions": [
+        "gk"
+      ],
+      "key_attributes": [
+        "aerial_reach",
+        "command_of_area",
+        "communication",
+        "handling",
+        "reflexes",
+        "concentration",
+        "positioning",
+        "agility"
+      ],
+      "preferred_attributes": [
+        "one_on_ones",
+        "anticipation",
+        "decisions"
+      ],
+      "tasks": [
+        "tor",
+        "absichern"
+      ],
+      "leo_interpretation": "Tornah bleiben statt häufig weit herauszurücken; offene Tiefe mit der Kette klären.",
+      "name_de": "Linientorwart"
+    },
+    {
+      "key": "SK",
+      "phase": "oop",
+      "name": "Sweeper Keeper",
+      "group": "Goalkeepers",
+      "positions": [
+        "gk"
+      ],
+      "key_attributes": [
+        "aerial_reach",
+        "command_of_area",
+        "communication",
+        "handling",
+        "one_on_ones",
+        "reflexes",
+        "rushing_out",
+        "anticipation",
+        "decisions",
+        "agility"
+      ],
+      "preferred_attributes": [
+        "eccentricity",
+        "concentration",
+        "positioning",
+        "acceleration"
+      ],
+      "tasks": [
+        "tor",
+        "decken"
+      ],
+      "leo_interpretation": "Den Raum hinter der Abwehr antizipieren und Tiefe ablaufen.",
+      "name_de": "Libero-Torwart"
+    },
+    {
+      "key": "ACB",
+      "phase": "ip",
+      "name": "Advanced Centre-Back",
+      "group": "Defense",
+      "positions": [
+        "dc"
+      ],
+      "key_attributes": [
+        "heading",
+        "marking",
+        "passing",
+        "tackling",
+        "technique",
+        "anticipation",
+        "composure",
+        "decisions",
+        "positioning",
+        "teamwork",
+        "jumping_reach",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "dribbling",
+        "first_touch",
+        "aggression",
+        "bravery",
+        "concentration",
+        "vision",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "vorruecken"
+      ],
+      "leo_interpretation": "Aus der ersten Linie in den Aufbau nach vorn schieben; hinter ihm Deckung behalten.",
+      "name_de": "Aufrückender Innenverteidiger"
+    },
+    {
+      "key": "BCB",
+      "phase": "ip",
+      "name": "Ball-Playing Centre-Back",
+      "group": "Defense",
+      "positions": [
+        "dc"
+      ],
+      "key_attributes": [
+        "heading",
+        "marking",
+        "passing",
+        "tackling",
+        "anticipation",
+        "composure",
+        "positioning",
+        "jumping_reach",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "first_touch",
+        "technique",
+        "aggression",
+        "bravery",
+        "concentration",
+        "decisions",
+        "vision",
+        "pace"
+      ],
+      "tasks": [
+        "aufbau"
+      ],
+      "leo_interpretation": "Vertikale oder diagonale Eröffnung aus der Abwehr suchen; nur mit guten Anschlussoptionen.",
+      "name_de": "Spielaufbauender Innenverteidiger"
+    },
+    {
+      "key": "CB-IP",
+      "phase": "ip",
+      "name": "Centre-Back",
+      "group": "Defense",
+      "positions": [
+        "dc"
+      ],
+      "key_attributes": [
+        "heading",
+        "marking",
+        "tackling",
+        "anticipation",
+        "positioning",
+        "jumping_reach",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "aggression",
+        "bravery",
+        "composure",
+        "concentration",
+        "decisions",
+        "pace"
+      ],
+      "tasks": [
+        "sicherheit"
+      ],
+      "leo_interpretation": "Erste Linie stabil halten und einfache Pässe anbieten.",
+      "name_de": "Innenverteidiger"
+    },
+    {
+      "key": "NCB",
+      "phase": "ip",
+      "name": "No-Nonsense Centre-Back",
+      "group": "Defense",
+      "positions": [
+        "dc"
+      ],
+      "key_attributes": [
+        "heading",
+        "marking",
+        "tackling",
+        "anticipation",
+        "positioning",
+        "jumping_reach",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "aggression",
+        "bravery",
+        "concentration",
+        "pace"
+      ],
+      "tasks": [
+        "sicherheit"
+      ],
+      "leo_interpretation": "Risiko reduzieren und Druck mit direkten Klärungen beantworten.",
+      "name_de": "Kompromissloser Innenverteidiger"
+    },
+    {
+      "key": "OCB",
+      "phase": "ip",
+      "name": "Overlapping Centre-Back",
+      "group": "Defense",
+      "positions": [
+        "dc"
+      ],
+      "key_attributes": [
+        "crossing",
+        "heading",
+        "marking",
+        "tackling",
+        "anticipation",
+        "work_rate",
+        "jumping_reach",
+        "pace",
+        "stamina",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "dribbling",
+        "technique",
+        "aggression",
+        "bravery",
+        "composure",
+        "concentration",
+        "decisions",
+        "off_the_ball",
+        "positioning",
+        "acceleration",
+        "agility"
+      ],
+      "tasks": [
+        "vorruecken",
+        "breite"
+      ],
+      "leo_interpretation": "Außen aus der letzten Linie mit vorstoßen; der frei werdende Kanal braucht Absicherung.",
+      "name_de": "Hinterlaufender Halbraumverteidiger"
+    },
+    {
+      "key": "WCB-IP",
+      "phase": "ip",
+      "name": "Wide Centre-Back",
+      "group": "Defense",
+      "positions": [
+        "dc"
+      ],
+      "key_attributes": [
+        "heading",
+        "marking",
+        "tackling",
+        "anticipation",
+        "positioning",
+        "jumping_reach",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "dribbling",
+        "aggression",
+        "bravery",
+        "composure",
+        "concentration",
+        "decisions",
+        "work_rate",
+        "acceleration",
+        "agility",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "breite",
+        "aufbau"
+      ],
+      "leo_interpretation": "Die Aufbaukette horizontal öffnen und seitliche Passwinkel schaffen.",
+      "name_de": "Halbraumverteidiger"
+    },
+    {
+      "key": "FB-IP",
+      "phase": "ip",
+      "name": "Full-Back",
+      "group": "Defense",
+      "positions": [
+        "dl",
+        "dr"
+      ],
+      "key_attributes": [
+        "marking",
+        "tackling",
+        "anticipation",
+        "concentration",
+        "positioning",
+        "teamwork",
+        "acceleration"
+      ],
+      "preferred_attributes": [
+        "crossing",
+        "dribbling",
+        "passing",
+        "technique",
+        "decisions",
+        "work_rate",
+        "agility",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "sicherheit",
+        "breite"
+      ],
+      "leo_interpretation": "Auf der Seite verbinden, ohne automatisch wie ein hoher Schienenspieler zu agieren.",
+      "name_de": "Außenverteidiger"
+    },
+    {
+      "key": "IFB",
+      "phase": "ip",
+      "name": "Inside Full-Back",
+      "group": "Defense",
+      "positions": [
+        "dl",
+        "dr"
+      ],
+      "key_attributes": [
+        "heading",
+        "marking",
+        "tackling",
+        "anticipation",
+        "positioning",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "dribbling",
+        "aggression",
+        "bravery",
+        "composure",
+        "concentration",
+        "decisions",
+        "work_rate",
+        "acceleration",
+        "agility",
+        "jumping_reach",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "absichern"
+      ],
+      "leo_interpretation": "Von außen in die tiefere zentrale Sicherung rücken; Breite vorne anderweitig besetzen.",
+      "name_de": "Inverser Außenverteidiger"
+    },
+    {
+      "key": "IWB",
+      "phase": "ip",
+      "name": "Inside Wing-Back",
+      "group": "Defense",
+      "positions": [
+        "dl",
+        "dr",
+        "wbl",
+        "wbr"
+      ],
+      "key_attributes": [
+        "passing",
+        "tackling",
+        "anticipation",
+        "composure",
+        "decisions",
+        "positioning",
+        "teamwork",
+        "acceleration"
+      ],
+      "preferred_attributes": [
+        "first_touch",
+        "marking",
+        "technique",
+        "concentration",
+        "work_rate",
+        "agility",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "halbraum",
+        "aufbau"
+      ],
+      "leo_interpretation": "Im Ballbesitz innen zum Mittelfeld rücken; außen eine Anspielstation lassen.",
+      "name_de": "Inverser Flügelverteidiger"
+    },
+    {
+      "key": "PWB-IP",
+      "phase": "ip",
+      "name": "Playmaking Wing-Back",
+      "group": "Defense",
+      "positions": [
+        "dl",
+        "dr",
+        "wbl",
+        "wbr"
+      ],
+      "key_attributes": [
+        "first_touch",
+        "passing",
+        "tackling",
+        "technique",
+        "composure",
+        "decisions",
+        "teamwork",
+        "vision",
+        "acceleration"
+      ],
+      "preferred_attributes": [
+        "crossing",
+        "dribbling",
+        "marking",
+        "anticipation",
+        "concentration",
+        "off_the_ball",
+        "positioning",
+        "work_rate",
+        "agility",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "kreation",
+        "aufbau"
+      ],
+      "leo_interpretation": "Aus der Außenverteidigerzone als zusätzlicher Passgeber gestalten.",
+      "name_de": "Spielmachender Flügelverteidiger"
+    },
+    {
+      "key": "WB-IP",
+      "phase": "ip",
+      "name": "Wing-Back",
+      "group": "Defense",
+      "positions": [
+        "dl",
+        "dr",
+        "wbl",
+        "wbr"
+      ],
+      "key_attributes": [
+        "crossing",
+        "marking",
+        "tackling",
+        "teamwork",
+        "work_rate",
+        "acceleration",
+        "pace",
+        "stamina"
+      ],
+      "preferred_attributes": [
+        "dribbling",
+        "first_touch",
+        "passing",
+        "technique",
+        "anticipation",
+        "concentration",
+        "decisions",
+        "off_the_ball",
+        "positioning",
+        "agility",
+        "balance"
+      ],
+      "tasks": [
+        "breite",
+        "vorruecken"
+      ],
+      "leo_interpretation": "Auf der Außenbahn nachrücken; auf derselben Seite Rückraum absichern.",
+      "name_de": "Flügelverteidiger"
+    },
+    {
+      "key": "AWB",
+      "phase": "ip",
+      "name": "Advanced Wing-Back",
+      "group": "Defense",
+      "positions": [
+        "wbl",
+        "wbr"
+      ],
+      "key_attributes": [
+        "crossing",
+        "dribbling",
+        "technique",
+        "off_the_ball",
+        "teamwork",
+        "work_rate",
+        "acceleration",
+        "agility",
+        "pace",
+        "stamina"
+      ],
+      "preferred_attributes": [
+        "first_touch",
+        "marking",
+        "passing",
+        "tackling",
+        "anticipation",
+        "decisions",
+        "flair",
+        "positioning",
+        "balance"
+      ],
+      "tasks": [
+        "breite",
+        "tiefe",
+        "vorruecken"
+      ],
+      "leo_interpretation": "Die Seitenlinie hoch besetzen und hinter die gegnerische Außenzone kommen.",
+      "name_de": "Vorgeschobener Flügelverteidiger"
+    },
+    {
+      "key": "CB-OOP",
+      "phase": "oop",
+      "name": "Centre-Back",
+      "group": "Defense",
+      "positions": [
+        "dc"
+      ],
+      "key_attributes": [
+        "heading",
+        "marking",
+        "tackling",
+        "anticipation",
+        "positioning",
+        "jumping_reach",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "aggression",
+        "bravery",
+        "composure",
+        "concentration",
+        "decisions",
+        "pace"
+      ],
+      "tasks": [
+        "absichern"
+      ],
+      "leo_interpretation": "Zentral die Linie und die Box sichern.",
+      "name_de": "Innenverteidiger"
+    },
+    {
+      "key": "CCB",
+      "phase": "oop",
+      "name": "Covering Centre-Back",
+      "group": "Defense",
+      "positions": [
+        "dc"
+      ],
+      "key_attributes": [
+        "heading",
+        "marking",
+        "tackling",
+        "anticipation",
+        "concentration",
+        "decisions",
+        "positioning",
+        "jumping_reach",
+        "pace",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "bravery",
+        "acceleration"
+      ],
+      "tasks": [
+        "decken",
+        "absichern"
+      ],
+      "leo_interpretation": "Eher Tiefe decken, wenn der Nebenmann herausrückt.",
+      "name_de": "Absichernder Innenverteidiger"
+    },
+    {
+      "key": "CWD",
+      "phase": "oop",
+      "name": "Covering Wide Centre-Back",
+      "group": "Defense",
+      "positions": [
+        "dc"
+      ],
+      "key_attributes": [
+        "heading",
+        "marking",
+        "tackling",
+        "anticipation",
+        "concentration",
+        "decisions",
+        "positioning",
+        "jumping_reach",
+        "pace",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "bravery",
+        "acceleration",
+        "agility"
+      ],
+      "tasks": [
+        "decken",
+        "absichern"
+      ],
+      "leo_interpretation": "Als äußerer Innenverteidiger die seitliche Tiefe absichern.",
+      "name_de": "Absichernder Halbraumverteidiger"
+    },
+    {
+      "key": "SCB",
+      "phase": "oop",
+      "name": "Stopping Centre-Back",
+      "group": "Defense",
+      "positions": [
+        "dc"
+      ],
+      "key_attributes": [
+        "heading",
+        "marking",
+        "tackling",
+        "aggression",
+        "anticipation",
+        "bravery",
+        "positioning",
+        "jumping_reach",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "concentration",
+        "decisions",
+        "pace"
+      ],
+      "tasks": [
+        "pressen"
+      ],
+      "leo_interpretation": "Aktiv aus dem Block herausrücken; Deckung hinter ihm prüfen.",
+      "name_de": "Stoppender Innenverteidiger"
+    },
+    {
+      "key": "SWD",
+      "phase": "oop",
+      "name": "Stopping Wide Centre-Back",
+      "group": "Defense",
+      "positions": [
+        "dc"
+      ],
+      "key_attributes": [
+        "heading",
+        "marking",
+        "tackling",
+        "aggression",
+        "anticipation",
+        "bravery",
+        "positioning",
+        "jumping_reach",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "concentration",
+        "decisions",
+        "acceleration",
+        "agility",
+        "pace"
+      ],
+      "tasks": [
+        "pressen"
+      ],
+      "leo_interpretation": "Als äußerer Innenverteidiger früh in den Zweikampf; nicht beide Nachbarn ohne Sicherung losschicken.",
+      "name_de": "Stoppender Halbraumverteidiger"
+    },
+    {
+      "key": "WCB-OOP",
+      "phase": "oop",
+      "name": "Wide Centre-Back",
+      "group": "Defense",
+      "positions": [
+        "dc"
+      ],
+      "key_attributes": [
+        "heading",
+        "marking",
+        "tackling",
+        "anticipation",
+        "positioning",
+        "jumping_reach",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "aggression",
+        "bravery",
+        "concentration",
+        "decisions",
+        "acceleration",
+        "agility",
+        "pace"
+      ],
+      "tasks": [
+        "decken"
+      ],
+      "leo_interpretation": "Außenzone der Innenverteidigung sichern und Wege zur Seite schließen.",
+      "name_de": "Halbraumverteidiger"
+    },
+    {
+      "key": "FB-OOP",
+      "phase": "oop",
+      "name": "Full-Back",
+      "group": "Defense",
+      "positions": [
+        "dl",
+        "dr"
+      ],
+      "key_attributes": [
+        "marking",
+        "tackling",
+        "anticipation",
+        "positioning",
+        "teamwork",
+        "acceleration"
+      ],
+      "preferred_attributes": [
+        "aggression",
+        "concentration",
+        "decisions",
+        "work_rate",
+        "agility",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "decken"
+      ],
+      "leo_interpretation": "Die Außenbahn im Block verteidigen.",
+      "name_de": "Außenverteidiger"
+    },
+    {
+      "key": "HFB",
+      "phase": "oop",
+      "name": "Holding Full-Back",
+      "group": "Defense",
+      "positions": [
+        "dl",
+        "dr"
+      ],
+      "key_attributes": [
+        "marking",
+        "tackling",
+        "anticipation",
+        "concentration",
+        "decisions",
+        "positioning",
+        "acceleration"
+      ],
+      "preferred_attributes": [
+        "teamwork",
+        "agility",
+        "pace"
+      ],
+      "tasks": [
+        "absichern"
+      ],
+      "leo_interpretation": "Tiefe beziehungsweise Linie gegenüber zu frühem Herausrücken priorisieren.",
+      "name_de": "Abwartender Außenverteidiger"
+    },
+    {
+      "key": "PFB",
+      "phase": "oop",
+      "name": "Pressing Full-Back",
+      "group": "Defense",
+      "positions": [
+        "dl",
+        "dr"
+      ],
+      "key_attributes": [
+        "marking",
+        "tackling",
+        "aggression",
+        "anticipation",
+        "positioning",
+        "teamwork",
+        "work_rate",
+        "acceleration"
+      ],
+      "preferred_attributes": [
+        "bravery",
+        "concentration",
+        "decisions",
+        "agility",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "pressen"
+      ],
+      "leo_interpretation": "Früh Druck auf den gegnerischen Außenspieler machen; Kanal hinter ihm prüfen.",
+      "name_de": "Pressender Außenverteidiger"
+    },
+    {
+      "key": "HWB",
+      "phase": "oop",
+      "name": "Holding Wing-Back",
+      "group": "Defense",
+      "positions": [
+        "wbl",
+        "wbr"
+      ],
+      "key_attributes": [
+        "marking",
+        "tackling",
+        "anticipation",
+        "concentration",
+        "decisions",
+        "positioning",
+        "acceleration"
+      ],
+      "preferred_attributes": [
+        "teamwork",
+        "agility",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "absichern"
+      ],
+      "leo_interpretation": "Aus der Schienenposition die Flanke tiefer stabilisieren.",
+      "name_de": "Abwartender Flügelverteidiger"
+    },
+    {
+      "key": "PWB-OOP",
+      "phase": "oop",
+      "name": "Pressing Wing-Back",
+      "group": "Defense",
+      "positions": [
+        "wbl",
+        "wbr"
+      ],
+      "key_attributes": [
+        "marking",
+        "tackling",
+        "aggression",
+        "anticipation",
+        "positioning",
+        "teamwork",
+        "work_rate",
+        "acceleration",
+        "stamina"
+      ],
+      "preferred_attributes": [
+        "bravery",
+        "concentration",
+        "decisions",
+        "agility",
+        "pace"
+      ],
+      "tasks": [
+        "pressen"
+      ],
+      "leo_interpretation": "Den Gegner außen früher stellen; Anschluss durch äußeren Innenverteidiger prüfen.",
+      "name_de": "Pressender Flügelverteidiger"
+    },
+    {
+      "key": "WB-OOP",
+      "phase": "oop",
+      "name": "Wing-Back",
+      "group": "Defense",
+      "positions": [
+        "wbl",
+        "wbr"
+      ],
+      "key_attributes": [
+        "marking",
+        "tackling",
+        "anticipation",
+        "positioning",
+        "teamwork",
+        "acceleration",
+        "stamina"
+      ],
+      "preferred_attributes": [
+        "aggression",
+        "concentration",
+        "decisions",
+        "work_rate",
+        "agility",
+        "pace"
+      ],
+      "tasks": [
+        "decken"
+      ],
+      "leo_interpretation": "Die Schienenposition in der Defensivordnung halten und Flügelläufe aufnehmen.",
+      "name_de": "Flügelverteidiger"
+    },
+    {
+      "key": "BBM",
+      "phase": "ip",
+      "name": "Box-To-Box Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "dm"
+      ],
+      "key_attributes": [
+        "passing",
+        "tackling",
+        "off_the_ball",
+        "teamwork",
+        "work_rate",
+        "stamina"
+      ],
+      "preferred_attributes": [
+        "dribbling",
+        "finishing",
+        "first_touch",
+        "long_shots",
+        "technique",
+        "aggression",
+        "anticipation",
+        "composure",
+        "decisions",
+        "positioning",
+        "acceleration",
+        "balance",
+        "pace",
+        "strength"
+      ],
+      "tasks": [
+        "vorruecken",
+        "tiefe"
+      ],
+      "leo_interpretation": "Vertikal zwischen Sicherung und Angriff pendeln; Partner sollte seine Wege abdecken.",
+      "name_de": "Box-to-Box-Spieler"
+    },
+    {
+      "key": "BBP",
+      "phase": "ip",
+      "name": "Box-To-Box Playmaker",
+      "group": "Midfield",
+      "positions": [
+        "dm"
+      ],
+      "key_attributes": [
+        "first_touch",
+        "passing",
+        "technique",
+        "composure",
+        "decisions",
+        "off_the_ball",
+        "teamwork",
+        "vision",
+        "work_rate",
+        "stamina"
+      ],
+      "preferred_attributes": [
+        "dribbling",
+        "long_shots",
+        "marking",
+        "tackling",
+        "anticipation",
+        "positioning",
+        "acceleration",
+        "agility",
+        "balance",
+        "pace"
+      ],
+      "tasks": [
+        "vorruecken",
+        "kreation"
+      ],
+      "leo_interpretation": "Aus tiefer Zone nachrücken und den Ball über mehrere Linien tragen oder verteilen.",
+      "name_de": "Box-to-Box-Spielmacher"
+    },
+    {
+      "key": "DLP",
+      "phase": "ip",
+      "name": "Deep-Lying Playmaker",
+      "group": "Midfield",
+      "positions": [
+        "dm"
+      ],
+      "key_attributes": [
+        "first_touch",
+        "passing",
+        "technique",
+        "composure",
+        "decisions",
+        "teamwork",
+        "vision"
+      ],
+      "preferred_attributes": [
+        "marking",
+        "tackling",
+        "anticipation",
+        "concentration",
+        "off_the_ball",
+        "positioning",
+        "work_rate",
+        "agility",
+        "balance",
+        "stamina"
+      ],
+      "tasks": [
+        "aufbau",
+        "kreation"
+      ],
+      "leo_interpretation": "Aus Tiefe das Tempo und die Richtung der Angriffe bestimmen.",
+      "name_de": "Tiefer Spielmacher"
+    },
+    {
+      "key": "DM-IP",
+      "phase": "ip",
+      "name": "Defensive Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "dm"
+      ],
+      "key_attributes": [
+        "tackling",
+        "anticipation",
+        "concentration",
+        "positioning",
+        "teamwork"
+      ],
+      "preferred_attributes": [
+        "first_touch",
+        "marking",
+        "passing",
+        "aggression",
+        "composure",
+        "decisions",
+        "work_rate",
+        "stamina",
+        "strength"
+      ],
+      "tasks": [
+        "absichern",
+        "aufbau"
+      ],
+      "leo_interpretation": "Dreh- und Rückpassstation vor der Abwehr; sicherer Anschluss nach vorne.",
+      "name_de": "Defensiver Mittelfeldspieler"
+    },
+    {
+      "key": "HB",
+      "phase": "ip",
+      "name": "Half Back",
+      "group": "Midfield",
+      "positions": [
+        "dm"
+      ],
+      "key_attributes": [
+        "heading",
+        "marking",
+        "tackling",
+        "anticipation",
+        "concentration",
+        "positioning",
+        "teamwork",
+        "jumping_reach",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "first_touch",
+        "passing",
+        "aggression",
+        "bravery",
+        "composure",
+        "decisions",
+        "work_rate",
+        "stamina"
+      ],
+      "tasks": [
+        "absichern",
+        "aufbau"
+      ],
+      "leo_interpretation": "In tiefe Aufbauräume abkippen und die erste Linie verstärken.",
+      "name_de": "Abkippender Sechser"
+    },
+    {
+      "key": "AP",
+      "phase": "ip",
+      "name": "Advanced Playmaker",
+      "group": "Midfield",
+      "positions": [
+        "mc",
+        "amc"
+      ],
+      "key_attributes": [
+        "first_touch",
+        "passing",
+        "technique",
+        "composure",
+        "decisions",
+        "off_the_ball",
+        "teamwork",
+        "vision"
+      ],
+      "preferred_attributes": [
+        "crossing",
+        "dribbling",
+        "anticipation",
+        "flair",
+        "acceleration",
+        "agility"
+      ],
+      "tasks": [
+        "kreation"
+      ],
+      "leo_interpretation": "Zwischen den Linien anspielbar werden und den letzten Pass suchen.",
+      "name_de": "Vorgeschobener Spielmacher"
+    },
+    {
+      "key": "AM-IP",
+      "phase": "ip",
+      "name": "Attacking Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "mc",
+        "amc"
+      ],
+      "key_attributes": [
+        "first_touch",
+        "long_shots",
+        "passing",
+        "technique",
+        "composure",
+        "flair",
+        "off_the_ball"
+      ],
+      "preferred_attributes": [
+        "crossing",
+        "dribbling",
+        "finishing",
+        "anticipation",
+        "decisions",
+        "vision",
+        "acceleration",
+        "agility"
+      ],
+      "tasks": [
+        "halbraum",
+        "kreation"
+      ],
+      "leo_interpretation": "Vor dem zentralen Mittelfeld Verbindungen zwischen Aufbau und Sturm schaffen.",
+      "name_de": "Offensiver Mittelfeldspieler"
+    },
+    {
+      "key": "CM-IP",
+      "phase": "ip",
+      "name": "Central Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "mc"
+      ],
+      "key_attributes": [
+        "first_touch",
+        "passing",
+        "tackling",
+        "decisions",
+        "teamwork"
+      ],
+      "preferred_attributes": [
+        "technique",
+        "anticipation",
+        "composure",
+        "concentration",
+        "off_the_ball",
+        "positioning",
+        "vision",
+        "work_rate",
+        "stamina"
+      ],
+      "tasks": [
+        "aufbau"
+      ],
+      "leo_interpretation": "Im Zentrum unterstützen und je nach Aufgabe Gegenpol zu Spezialisten sein.",
+      "name_de": "Zentraler Mittelfeldspieler"
+    },
+    {
+      "key": "CHM",
+      "phase": "ip",
+      "name": "Channel Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "mc",
+        "amc"
+      ],
+      "key_attributes": [
+        "crossing",
+        "first_touch",
+        "passing",
+        "technique",
+        "composure",
+        "off_the_ball",
+        "work_rate",
+        "acceleration"
+      ],
+      "preferred_attributes": [
+        "dribbling",
+        "long_shots",
+        "anticipation",
+        "decisions",
+        "flair",
+        "vision",
+        "agility",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "halbraum",
+        "tiefe"
+      ],
+      "leo_interpretation": "Aus zentraler Position in den Kanal zwischen Innen und Außen laufen.",
+      "name_de": "Halbraumspieler"
+    },
+    {
+      "key": "MPM",
+      "phase": "ip",
+      "name": "Midfield Playmaker",
+      "group": "Midfield",
+      "positions": [
+        "mc"
+      ],
+      "key_attributes": [
+        "first_touch",
+        "passing",
+        "technique",
+        "composure",
+        "decisions",
+        "off_the_ball",
+        "teamwork",
+        "vision"
+      ],
+      "preferred_attributes": [
+        "dribbling",
+        "tackling",
+        "anticipation",
+        "flair",
+        "positioning",
+        "work_rate",
+        "agility",
+        "stamina"
+      ],
+      "tasks": [
+        "kreation",
+        "aufbau"
+      ],
+      "leo_interpretation": "Aus dem Mittelfeld Pässe lenken und die folgende Angriffsphase vorbereiten.",
+      "name_de": "Spielmacher"
+    },
+    {
+      "key": "WCM-IP",
+      "phase": "ip",
+      "name": "Wide Central Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "mc"
+      ],
+      "key_attributes": [
+        "first_touch",
+        "passing",
+        "tackling",
+        "decisions",
+        "teamwork"
+      ],
+      "preferred_attributes": [
+        "crossing",
+        "dribbling",
+        "technique",
+        "anticipation",
+        "composure",
+        "concentration",
+        "off_the_ball",
+        "positioning",
+        "vision",
+        "work_rate",
+        "agility",
+        "stamina"
+      ],
+      "tasks": [
+        "breite",
+        "halbraum"
+      ],
+      "leo_interpretation": "Zentral starten, seitlich rauslösen und Flügel sowie Zentrum verbinden.",
+      "name_de": "Weiter Achter"
+    },
+    {
+      "key": "IW",
+      "phase": "ip",
+      "name": "Inside Winger",
+      "group": "Midfield",
+      "positions": [
+        "ml",
+        "mr",
+        "aml",
+        "amr"
+      ],
+      "key_attributes": [
+        "dribbling",
+        "first_touch",
+        "technique",
+        "composure",
+        "teamwork",
+        "acceleration",
+        "agility"
+      ],
+      "preferred_attributes": [
+        "crossing",
+        "long_shots",
+        "passing",
+        "anticipation",
+        "flair",
+        "off_the_ball",
+        "vision",
+        "work_rate",
+        "balance",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "halbraum",
+        "kreation"
+      ],
+      "leo_interpretation": "Von außen nach innen tragen; eine Breitenquelle neben ihm einplanen.",
+      "name_de": "Halbraumflügel"
+    },
+    {
+      "key": "PW",
+      "phase": "ip",
+      "name": "Playmaking Winger",
+      "group": "Midfield",
+      "positions": [
+        "ml",
+        "mr",
+        "aml",
+        "amr"
+      ],
+      "key_attributes": [
+        "crossing",
+        "dribbling",
+        "first_touch",
+        "passing",
+        "technique",
+        "composure",
+        "decisions",
+        "off_the_ball",
+        "teamwork",
+        "vision",
+        "acceleration"
+      ],
+      "preferred_attributes": [
+        "anticipation",
+        "flair",
+        "work_rate",
+        "agility",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "kreation"
+      ],
+      "leo_interpretation": "Vom Flügel Chancen vorbereiten und Verbindungen nach innen suchen.",
+      "name_de": "Äußerer Spielmacher"
+    },
+    {
+      "key": "WM",
+      "phase": "ip",
+      "name": "Wide Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "ml",
+        "mr"
+      ],
+      "key_attributes": [
+        "crossing",
+        "passing",
+        "technique",
+        "decisions",
+        "teamwork",
+        "work_rate",
+        "pace",
+        "stamina"
+      ],
+      "preferred_attributes": [
+        "dribbling",
+        "first_touch",
+        "anticipation",
+        "composure",
+        "off_the_ball",
+        "vision",
+        "acceleration",
+        "agility"
+      ],
+      "tasks": [
+        "breite",
+        "aufbau"
+      ],
+      "leo_interpretation": "Breite und Rückpasswinkel bieten, ohne jeden Angriff selbst in der Tiefe abzuschließen.",
+      "name_de": "Äußerer Mittelfeldspieler"
+    },
+    {
+      "key": "W-IP",
+      "phase": "ip",
+      "name": "Winger",
+      "group": "Midfield",
+      "positions": [
+        "ml",
+        "mr",
+        "aml",
+        "amr"
+      ],
+      "key_attributes": [
+        "crossing",
+        "dribbling",
+        "technique",
+        "teamwork",
+        "acceleration",
+        "agility",
+        "pace"
+      ],
+      "preferred_attributes": [
+        "first_touch",
+        "passing",
+        "anticipation",
+        "flair",
+        "off_the_ball",
+        "work_rate",
+        "balance",
+        "stamina"
+      ],
+      "tasks": [
+        "breite"
+      ],
+      "leo_interpretation": "Breit bleiben und den Verteidiger im direkten Duell binden.",
+      "name_de": "Flügelspieler"
+    },
+    {
+      "key": "DM-OOP",
+      "phase": "oop",
+      "name": "Defensive Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "dm"
+      ],
+      "key_attributes": [
+        "tackling",
+        "anticipation",
+        "decisions",
+        "positioning",
+        "teamwork",
+        "work_rate"
+      ],
+      "preferred_attributes": [
+        "marking",
+        "aggression",
+        "concentration",
+        "stamina",
+        "strength"
+      ],
+      "tasks": [
+        "absichern"
+      ],
+      "leo_interpretation": "Zentral vor der letzten Linie arbeiten und Zugänge erschweren.",
+      "name_de": "Defensiver Mittelfeldspieler"
+    },
+    {
+      "key": "DDM",
+      "phase": "oop",
+      "name": "Dropping Defensive Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "dm"
+      ],
+      "key_attributes": [
+        "marking",
+        "tackling",
+        "anticipation",
+        "concentration",
+        "decisions",
+        "positioning",
+        "teamwork",
+        "work_rate",
+        "jumping_reach",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "aggression",
+        "stamina"
+      ],
+      "tasks": [
+        "absichern",
+        "decken"
+      ],
+      "leo_interpretation": "Zur Abwehrlinie fallen und die tiefste Sicherung verstärken.",
+      "name_de": "Halbverteidiger"
+    },
+    {
+      "key": "PDM",
+      "phase": "oop",
+      "name": "Pressing Defensive Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "dm"
+      ],
+      "key_attributes": [
+        "tackling",
+        "aggression",
+        "anticipation",
+        "decisions",
+        "positioning",
+        "teamwork",
+        "work_rate",
+        "stamina"
+      ],
+      "preferred_attributes": [
+        "marking",
+        "concentration",
+        "pace",
+        "strength"
+      ],
+      "tasks": [
+        "pressen"
+      ],
+      "leo_interpretation": "Vorderfußverteidigung aus dem Sechserraum; ein Partner sollte den Raum dahinter halten.",
+      "name_de": "Pressender Sechser"
+    },
+    {
+      "key": "SDM",
+      "phase": "oop",
+      "name": "Screening Defensive Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "dm"
+      ],
+      "key_attributes": [
+        "marking",
+        "tackling",
+        "anticipation",
+        "concentration",
+        "decisions",
+        "positioning"
+      ],
+      "preferred_attributes": [
+        "teamwork",
+        "work_rate",
+        "stamina",
+        "strength"
+      ],
+      "tasks": [
+        "absichern"
+      ],
+      "leo_interpretation": "Zentrale Passwege vor der Abwehr abschirmen.",
+      "name_de": "Abschirmender Sechser"
+    },
+    {
+      "key": "WDM",
+      "phase": "oop",
+      "name": "Wide Covering Defensive Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "dm"
+      ],
+      "key_attributes": [
+        "marking",
+        "tackling",
+        "anticipation",
+        "decisions",
+        "positioning",
+        "teamwork",
+        "work_rate",
+        "agility",
+        "stamina"
+      ],
+      "preferred_attributes": [
+        "aggression",
+        "concentration",
+        "pace",
+        "strength"
+      ],
+      "tasks": [
+        "decken"
+      ],
+      "leo_interpretation": "Aus der Tiefe seitlich verschieben, um einen Außenraum abzudecken.",
+      "name_de": "Flügelsichernder Sechser"
+    },
+    {
+      "key": "CM-OOP",
+      "phase": "oop",
+      "name": "Central Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "mc"
+      ],
+      "key_attributes": [
+        "tackling",
+        "decisions",
+        "teamwork",
+        "work_rate"
+      ],
+      "preferred_attributes": [
+        "marking",
+        "aggression",
+        "anticipation",
+        "concentration",
+        "positioning",
+        "stamina"
+      ],
+      "tasks": [
+        "decken"
+      ],
+      "leo_interpretation": "Mittlere Linie absichern und Aufgaben mit dem Sechser abstimmen.",
+      "name_de": "Zentraler Mittelfeldspieler"
+    },
+    {
+      "key": "PCM",
+      "phase": "oop",
+      "name": "Pressing Central Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "mc"
+      ],
+      "key_attributes": [
+        "tackling",
+        "aggression",
+        "anticipation",
+        "decisions",
+        "teamwork",
+        "work_rate",
+        "stamina"
+      ],
+      "preferred_attributes": [
+        "marking",
+        "concentration",
+        "positioning",
+        "pace",
+        "strength"
+      ],
+      "tasks": [
+        "pressen"
+      ],
+      "leo_interpretation": "Aus der Mittelfeldlinie aktiv anspringen.",
+      "name_de": "Pressender Achter"
+    },
+    {
+      "key": "SCM",
+      "phase": "oop",
+      "name": "Screening Central Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "mc"
+      ],
+      "key_attributes": [
+        "marking",
+        "tackling",
+        "concentration",
+        "decisions",
+        "positioning"
+      ],
+      "preferred_attributes": [
+        "anticipation",
+        "teamwork",
+        "work_rate",
+        "stamina"
+      ],
+      "tasks": [
+        "absichern"
+      ],
+      "leo_interpretation": "Passwege abschirmen, statt jeden Passgeber zu jagen.",
+      "name_de": "Abschirmender Achter"
+    },
+    {
+      "key": "WCM-OOP",
+      "phase": "oop",
+      "name": "Wide Covering Central Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "mc"
+      ],
+      "key_attributes": [
+        "marking",
+        "tackling",
+        "decisions",
+        "teamwork",
+        "work_rate",
+        "agility",
+        "stamina"
+      ],
+      "preferred_attributes": [
+        "aggression",
+        "anticipation",
+        "concentration",
+        "positioning",
+        "pace"
+      ],
+      "tasks": [
+        "decken"
+      ],
+      "leo_interpretation": "Aus zentraler Position seitliche Räume abfangen.",
+      "name_de": "Flügelsichernder Achter"
+    },
+    {
+      "key": "TWM",
+      "phase": "oop",
+      "name": "Tracking Wide Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "ml",
+        "mr"
+      ],
+      "key_attributes": [
+        "aggression",
+        "anticipation",
+        "decisions",
+        "teamwork",
+        "work_rate",
+        "acceleration",
+        "stamina"
+      ],
+      "preferred_attributes": [
+        "marking",
+        "tackling",
+        "off_the_ball",
+        "positioning",
+        "agility",
+        "pace"
+      ],
+      "tasks": [
+        "tracking"
+      ],
+      "leo_interpretation": "Tiefere Läufe über außen verfolgen und dem Außenverteidiger helfen.",
+      "name_de": "Mitarbeitender Außenspieler"
+    },
+    {
+      "key": "WMF",
+      "phase": "oop",
+      "name": "Wide Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "ml",
+        "mr"
+      ],
+      "key_attributes": [
+        "decisions",
+        "teamwork",
+        "work_rate",
+        "acceleration"
+      ],
+      "preferred_attributes": [
+        "marking",
+        "aggression",
+        "anticipation",
+        "off_the_ball",
+        "agility",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "decken"
+      ],
+      "leo_interpretation": "Die breite Mittelfeldposition im Block besetzen.",
+      "name_de": "Äußerer Mittelfeldspieler"
+    },
+    {
+      "key": "OWM",
+      "phase": "oop",
+      "name": "Wide Outlet Wide Midfielder",
+      "group": "Midfield",
+      "positions": [
+        "ml",
+        "mr"
+      ],
+      "key_attributes": [
+        "anticipation",
+        "concentration",
+        "decisions",
+        "off_the_ball",
+        "teamwork",
+        "pace"
+      ],
+      "preferred_attributes": [
+        "dribbling",
+        "first_touch",
+        "marking",
+        "composure",
+        "acceleration",
+        "agility"
+      ],
+      "tasks": [
+        "outlet"
+      ],
+      "leo_interpretation": "Außen als Entlastungsziel fürs Umschalten bleiben.",
+      "name_de": "Äußerer Umschaltspieler"
+    },
+    {
+      "key": "FR",
+      "phase": "ip",
+      "name": "Free Role",
+      "group": "Attack",
+      "positions": [
+        "amc"
+      ],
+      "key_attributes": [
+        "dribbling",
+        "first_touch",
+        "long_shots",
+        "passing",
+        "technique",
+        "composure",
+        "flair",
+        "off_the_ball",
+        "vision"
+      ],
+      "preferred_attributes": [
+        "crossing",
+        "finishing",
+        "anticipation",
+        "decisions",
+        "acceleration",
+        "agility"
+      ],
+      "tasks": [
+        "kreation",
+        "halbraum"
+      ],
+      "leo_interpretation": "Freie Anspielräume suchen; feste Breite und Sicherung durch Nachbarn klären.",
+      "name_de": "Freigeist"
+    },
+    {
+      "key": "SS",
+      "phase": "ip",
+      "name": "Second Striker",
+      "group": "Attack",
+      "positions": [
+        "amc"
+      ],
+      "key_attributes": [
+        "finishing",
+        "first_touch",
+        "anticipation",
+        "composure",
+        "off_the_ball",
+        "acceleration"
+      ],
+      "preferred_attributes": [
+        "dribbling",
+        "long_shots",
+        "passing",
+        "technique",
+        "concentration",
+        "decisions",
+        "work_rate",
+        "agility",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "tiefe",
+        "halbraum"
+      ],
+      "leo_interpretation": "Aus der zweiten Linie in den Strafraum kommen; vor ihm hilft ein bindender oder abkippender Neuner.",
+      "name_de": "Zweiter Stürmer"
+    },
+    {
+      "key": "IF",
+      "phase": "ip",
+      "name": "Inside Forward",
+      "group": "Attack",
+      "positions": [
+        "aml",
+        "amr"
+      ],
+      "key_attributes": [
+        "dribbling",
+        "first_touch",
+        "technique",
+        "anticipation",
+        "composure",
+        "off_the_ball",
+        "acceleration",
+        "agility"
+      ],
+      "preferred_attributes": [
+        "crossing",
+        "finishing",
+        "long_shots",
+        "passing",
+        "flair",
+        "vision",
+        "work_rate",
+        "balance",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "tiefe",
+        "halbraum"
+      ],
+      "leo_interpretation": "Von außen diagonal Richtung Tor laufen; außen braucht es eine zweite Breitenquelle.",
+      "name_de": "Inverser Außenstürmer"
+    },
+    {
+      "key": "WFD",
+      "phase": "ip",
+      "name": "Wide Forward",
+      "group": "Attack",
+      "positions": [
+        "aml",
+        "amr"
+      ],
+      "key_attributes": [
+        "dribbling",
+        "first_touch",
+        "technique",
+        "anticipation",
+        "off_the_ball",
+        "acceleration",
+        "agility",
+        "pace"
+      ],
+      "preferred_attributes": [
+        "crossing",
+        "finishing",
+        "passing",
+        "composure",
+        "flair",
+        "work_rate",
+        "balance",
+        "stamina"
+      ],
+      "tasks": [
+        "breite",
+        "tiefe"
+      ],
+      "leo_interpretation": "Aus breiter Startposition aggressiv die letzte Linie und den Abschlussraum attackieren.",
+      "name_de": "Außenstürmer"
+    },
+    {
+      "key": "CFD-IP",
+      "phase": "ip",
+      "name": "Centre Forward",
+      "group": "Attack",
+      "positions": [
+        "stc"
+      ],
+      "key_attributes": [
+        "finishing",
+        "first_touch",
+        "heading",
+        "technique",
+        "composure",
+        "off_the_ball",
+        "acceleration",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "dribbling",
+        "passing",
+        "anticipation",
+        "decisions",
+        "agility",
+        "balance",
+        "jumping_reach",
+        "pace"
+      ],
+      "tasks": [
+        "tiefe"
+      ],
+      "leo_interpretation": "Als zentraler Bezugspunkt binden und Abschlussräume besetzen.",
+      "name_de": "Mittelstürmer"
+    },
+    {
+      "key": "CHF",
+      "phase": "ip",
+      "name": "Channel Forward",
+      "group": "Attack",
+      "positions": [
+        "stc"
+      ],
+      "key_attributes": [
+        "dribbling",
+        "finishing",
+        "first_touch",
+        "technique",
+        "composure",
+        "off_the_ball",
+        "work_rate",
+        "acceleration"
+      ],
+      "preferred_attributes": [
+        "crossing",
+        "heading",
+        "passing",
+        "anticipation",
+        "decisions",
+        "agility",
+        "balance",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "tiefe",
+        "halbraum"
+      ],
+      "leo_interpretation": "In seitliche Kanäle ausweichen und die Abwehrkette auseinanderziehen.",
+      "name_de": "Halbraumstürmer"
+    },
+    {
+      "key": "DLF",
+      "phase": "ip",
+      "name": "Deep-Lying Forward",
+      "group": "Attack",
+      "positions": [
+        "stc"
+      ],
+      "key_attributes": [
+        "finishing",
+        "first_touch",
+        "technique",
+        "composure",
+        "off_the_ball",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "dribbling",
+        "passing",
+        "anticipation",
+        "decisions",
+        "teamwork",
+        "vision",
+        "balance"
+      ],
+      "tasks": [
+        "aufbau",
+        "kreation"
+      ],
+      "leo_interpretation": "Dem Ball entgegenkommen und für nachrückende Spieler ablegen.",
+      "name_de": "Hängende Spitze"
+    },
+    {
+      "key": "F9",
+      "phase": "ip",
+      "name": "False Nine",
+      "group": "Attack",
+      "positions": [
+        "stc"
+      ],
+      "key_attributes": [
+        "dribbling",
+        "first_touch",
+        "passing",
+        "technique",
+        "composure",
+        "decisions",
+        "off_the_ball",
+        "teamwork",
+        "vision",
+        "acceleration"
+      ],
+      "preferred_attributes": [
+        "finishing",
+        "anticipation",
+        "flair",
+        "agility",
+        "balance"
+      ],
+      "tasks": [
+        "halbraum",
+        "kreation"
+      ],
+      "leo_interpretation": "Aus der Sturmspitze abkippen; andere müssen die frei werdende Tiefe angreifen.",
+      "name_de": "Falsche Neun"
+    },
+    {
+      "key": "P",
+      "phase": "ip",
+      "name": "Poacher",
+      "group": "Attack",
+      "positions": [
+        "stc"
+      ],
+      "key_attributes": [
+        "finishing",
+        "heading",
+        "anticipation",
+        "composure",
+        "concentration",
+        "off_the_ball",
+        "acceleration"
+      ],
+      "preferred_attributes": [
+        "first_touch",
+        "technique",
+        "decisions",
+        "balance"
+      ],
+      "tasks": [
+        "tiefe"
+      ],
+      "leo_interpretation": "Nahe an der letzten Linie auf Abschlussgelegenheiten bleiben.",
+      "name_de": "Knipser"
+    },
+    {
+      "key": "TF",
+      "phase": "ip",
+      "name": "Target Forward",
+      "group": "Attack",
+      "positions": [
+        "stc"
+      ],
+      "key_attributes": [
+        "finishing",
+        "heading",
+        "aggression",
+        "bravery",
+        "composure",
+        "off_the_ball",
+        "balance",
+        "jumping_reach",
+        "strength"
+      ],
+      "preferred_attributes": [
+        "first_touch",
+        "anticipation",
+        "decisions",
+        "teamwork"
+      ],
+      "tasks": [
+        "ablage"
+      ],
+      "leo_interpretation": "Als physischer Anspielpunkt Bälle festmachen und Ablagen im Umfeld ermöglichen.",
+      "name_de": "Zielspieler"
+    },
+    {
+      "key": "AM-OOP",
+      "phase": "oop",
+      "name": "Attacking Midfielder",
+      "group": "Attack",
+      "positions": [
+        "amc"
+      ],
+      "key_attributes": [
+        "anticipation",
+        "decisions",
+        "work_rate"
+      ],
+      "preferred_attributes": [
+        "marking",
+        "aggression",
+        "off_the_ball",
+        "teamwork",
+        "stamina"
+      ],
+      "tasks": [
+        "decken"
+      ],
+      "leo_interpretation": "Im Raum hinter der Spitze Verbindungen des gegnerischen Aufbaus erschweren.",
+      "name_de": "Offensiver Mittelfeldspieler"
+    },
+    {
+      "key": "OAM",
+      "phase": "oop",
+      "name": "Central Outlet Attacking Midfielder",
+      "group": "Attack",
+      "positions": [
+        "amc"
+      ],
+      "key_attributes": [
+        "anticipation",
+        "concentration",
+        "decisions",
+        "off_the_ball",
+        "teamwork",
+        "balance"
+      ],
+      "preferred_attributes": [
+        "first_touch",
+        "marking",
+        "composure",
+        "strength"
+      ],
+      "tasks": [
+        "outlet"
+      ],
+      "leo_interpretation": "Zentral als erste Anspielstation nach Ballgewinn bleiben.",
+      "name_de": "Zentraler Umschaltzehner"
+    },
+    {
+      "key": "SAM",
+      "phase": "oop",
+      "name": "Splitting Outlet Attacking Midfielder",
+      "group": "Attack",
+      "positions": [
+        "amc"
+      ],
+      "key_attributes": [
+        "anticipation",
+        "concentration",
+        "decisions",
+        "off_the_ball",
+        "teamwork",
+        "pace"
+      ],
+      "preferred_attributes": [
+        "first_touch",
+        "marking",
+        "composure",
+        "acceleration"
+      ],
+      "tasks": [
+        "outlet"
+      ],
+      "leo_interpretation": "Aus zentraler Startposition beim Umschalten seitliche Kanäle ansteuern.",
+      "name_de": "Ausweichender Umschaltzehner"
+    },
+    {
+      "key": "TAM",
+      "phase": "oop",
+      "name": "Tracking Attacking Midfielder",
+      "group": "Attack",
+      "positions": [
+        "amc"
+      ],
+      "key_attributes": [
+        "aggression",
+        "anticipation",
+        "decisions",
+        "teamwork",
+        "work_rate",
+        "stamina"
+      ],
+      "preferred_attributes": [
+        "marking",
+        "off_the_ball",
+        "positioning"
+      ],
+      "tasks": [
+        "tracking"
+      ],
+      "leo_interpretation": "Tiefer mitarbeiten und gegnerische Bewegungen in den Mittelfeldraum mitgehen.",
+      "name_de": "Mitarbeitender Zehner"
+    },
+    {
+      "key": "IOW",
+      "phase": "oop",
+      "name": "Inside Outlet Winger",
+      "group": "Attack",
+      "positions": [
+        "aml",
+        "amr"
+      ],
+      "key_attributes": [
+        "anticipation",
+        "concentration",
+        "decisions",
+        "off_the_ball",
+        "teamwork",
+        "balance"
+      ],
+      "preferred_attributes": [
+        "dribbling",
+        "first_touch",
+        "marking",
+        "composure",
+        "acceleration",
+        "strength"
+      ],
+      "tasks": [
+        "outlet",
+        "halbraum"
+      ],
+      "leo_interpretation": "Als konterbereiter Flügelspieler nach innen orientieren.",
+      "name_de": "Inverser Umschaltflügel"
+    },
+    {
+      "key": "TW",
+      "phase": "oop",
+      "name": "Tracking Winger",
+      "group": "Attack",
+      "positions": [
+        "aml",
+        "amr"
+      ],
+      "key_attributes": [
+        "aggression",
+        "anticipation",
+        "decisions",
+        "teamwork",
+        "work_rate",
+        "acceleration",
+        "stamina"
+      ],
+      "preferred_attributes": [
+        "marking",
+        "tackling",
+        "off_the_ball",
+        "positioning",
+        "agility",
+        "pace"
+      ],
+      "tasks": [
+        "tracking"
+      ],
+      "leo_interpretation": "Nach hinten mitarbeiten und Aufrücken des Gegners auf der Seite verfolgen.",
+      "name_de": "Mitarbeitender Flügelspieler"
+    },
+    {
+      "key": "WOW",
+      "phase": "oop",
+      "name": "Wide Outlet Winger",
+      "group": "Attack",
+      "positions": [
+        "aml",
+        "amr"
+      ],
+      "key_attributes": [
+        "anticipation",
+        "concentration",
+        "decisions",
+        "off_the_ball",
+        "teamwork",
+        "pace"
+      ],
+      "preferred_attributes": [
+        "dribbling",
+        "first_touch",
+        "marking",
+        "composure",
+        "acceleration",
+        "agility"
+      ],
+      "tasks": [
+        "outlet",
+        "breite"
+      ],
+      "leo_interpretation": "Breit als Konterausgang verfügbar bleiben.",
+      "name_de": "Umschaltflügel"
+    },
+    {
+      "key": "W-OOP",
+      "phase": "oop",
+      "name": "Winger",
+      "group": "Attack",
+      "positions": [
+        "aml",
+        "amr"
+      ],
+      "key_attributes": [
+        "anticipation",
+        "decisions",
+        "teamwork",
+        "work_rate",
+        "acceleration"
+      ],
+      "preferred_attributes": [
+        "marking",
+        "aggression",
+        "off_the_ball",
+        "agility",
+        "pace",
+        "stamina"
+      ],
+      "tasks": [
+        "decken"
+      ],
+      "leo_interpretation": "Verteidigung auf der Flügelseite ohne speziellen Outlet- oder Tracking-Auftrag.",
+      "name_de": "Flügelspieler"
+    },
+    {
+      "key": "OCF",
+      "phase": "oop",
+      "name": "Central Outlet Centre Forward",
+      "group": "Attack",
+      "positions": [
+        "stc"
+      ],
+      "key_attributes": [
+        "anticipation",
+        "concentration",
+        "decisions",
+        "off_the_ball",
+        "teamwork",
+        "balance"
+      ],
+      "preferred_attributes": [
+        "first_touch",
+        "marking",
+        "composure",
+        "strength"
+      ],
+      "tasks": [
+        "outlet"
+      ],
+      "leo_interpretation": "Zentral für Entlastung nach Ballgewinn bleiben.",
+      "name_de": "Zentraler Umschaltstürmer"
+    },
+    {
+      "key": "CFD-OOP",
+      "phase": "oop",
+      "name": "Centre Forward",
+      "group": "Attack",
+      "positions": [
+        "stc"
+      ],
+      "key_attributes": [
+        "anticipation",
+        "decisions",
+        "work_rate"
+      ],
+      "preferred_attributes": [
+        "marking",
+        "aggression",
+        "off_the_ball",
+        "teamwork",
+        "stamina"
+      ],
+      "tasks": [
+        "decken"
+      ],
+      "leo_interpretation": "Als erste Defensivlinie die Gegnerlenkung des Plans umsetzen.",
+      "name_de": "Mittelstürmer"
+    },
+    {
+      "key": "SCF",
+      "phase": "oop",
+      "name": "Splitting Outlet Centre Forward",
+      "group": "Attack",
+      "positions": [
+        "stc"
+      ],
+      "key_attributes": [
+        "anticipation",
+        "concentration",
+        "decisions",
+        "off_the_ball",
+        "teamwork",
+        "pace"
+      ],
+      "preferred_attributes": [
+        "first_touch",
+        "marking",
+        "composure",
+        "acceleration"
+      ],
+      "tasks": [
+        "outlet"
+      ],
+      "leo_interpretation": "Für Umschaltangriffe bewusst in die seitlichen Kanäle ausweichen.",
+      "name_de": "Ausweichender Umschaltstürmer"
+    },
+    {
+      "key": "TCF",
+      "phase": "oop",
+      "name": "Tracking Centre Forward",
+      "group": "Attack",
+      "positions": [
+        "stc"
+      ],
+      "key_attributes": [
+        "aggression",
+        "anticipation",
+        "decisions",
+        "teamwork",
+        "work_rate",
+        "stamina"
+      ],
+      "preferred_attributes": [
+        "marking",
+        "off_the_ball",
+        "positioning"
+      ],
+      "tasks": [
+        "tracking"
+      ],
+      "leo_interpretation": "Aus der Spitze tiefer mitarbeiten; möglicher Verzicht auf hohen Entlastungspunkt.",
+      "name_de": "Mitarbeitender Mittelstürmer"
+    }
+  ]
+}
