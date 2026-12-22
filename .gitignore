@@ -35,3 +35,12 @@ chatdaten/
 **/Testdaten/
 **/MatchLens-Archiv/
 FM27-Reader/
+
+# Private trainer data and historical reference materials are never published.
+**/trainer_profile_staging/
+**/Trainerphilosophie/
+**/Historischer-Referenzfall*/
+**/*Trainerprofil*.json
+**/*Trainerphilosophie*.md
+**/LEO-Scouting-Lernfall*.txt
+**/Berlin-001-*
