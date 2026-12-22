@@ -21,18 +21,12 @@ def active_scout(root,db):
     return current(db)
 
 def club_profile(root,doc=None):
-    if doc is None:doc=accepted(root)
-    file=Path(root)/"woelkchen-club.json"
-    if not file.is_file() or file.stat().st_size>500_000:
-        return None
-    data=json.loads(file.read_bytes())
-    key=career_key(doc)
-    if not key or data.get("career_key")!=key or data.get("club_uid")!=doc["team"]["club_uid"] or data.get("team_id")!=doc["team"]["team_id"]:
-        return None
-    if not isinstance(data.get("date"),str) or data["date"]>doc["source"]["game_date"]:
-        return None
-    data["freshness"]="same_game_date_not_same_revision" if data["date"]==doc["source"]["game_date"] else "older_verified_catalogue"
-    return data
+    """Only the exact accepted revision serves current club facts. History stays on disk."""
+    from datawatch49 import active
+    data=active(root,doc)
+    if data is None:return None
+    return {**{k:v for k,v in data.items() if k not in ("dossiers","fixture_witness")},
+            "freshness":"exact_accepted_revision"}
 
 def plan_path(root,doc=None):
     selected=accepted(root) if doc is None else doc

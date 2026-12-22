@@ -13,9 +13,9 @@ using System.Windows.Shapes;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
 
-[assembly: AssemblyTitle("LEO Coach 4.7.2 - Woelkchen Design")]
-[assembly: AssemblyVersion("4.7.2.0")]
-[assembly: AssemblyFileVersion("4.7.2.0")]
+[assembly: AssemblyTitle("LEO Coach 4.8.5 - Woelkchen Design")]
+[assembly: AssemblyVersion("4.8.5.0")]
+[assembly: AssemblyFileVersion("4.8.5.0")]
 namespace Leo {
  [DataContract] public class Payload {
   [DataMember] public string club,day,stamp,build,revision,career;
@@ -48,8 +48,8 @@ namespace Leo {
    var baseDir=AppDomain.CurrentDomain.BaseDirectory;
    var runtime=Path.Combine(baseDir,"Programm");
    var test=Environment.GetCommandLineArgs().Any(a=>a.StartsWith("--selftest")&&a!="--selftest-production");
-   var candidates=new[]{Path.Combine(baseDir,"LEO-Coach-4.7-Klassik"),Path.GetFullPath(Path.Combine(baseDir,@"..\LEO-Coach-4.7-Klassik")),Path.GetFullPath(Path.Combine(baseDir,@"..\..\LEO-Coach-4.7-Klassik"))};
-   if(!test)foreach(var production in candidates)if(File.Exists(Path.Combine(production,"production-runtime.flag")) && File.Exists(Path.Combine(production,"bridge.py")) && Directory.Exists(Path.Combine(production,"Backend")))return production;
+   var candidates=new[]{Path.Combine(baseDir,"LEO-Coach-4.8.5-Klassik"),Path.GetFullPath(Path.Combine(baseDir,@"..\LEO-Coach-4.8.5-Klassik")),Path.GetFullPath(Path.Combine(baseDir,@"..\..\LEO-Coach-4.8.5-Klassik"))};
+   if(!test && !File.Exists(Path.Combine(baseDir,"isolated-test.flag")))foreach(var production in candidates)if(File.Exists(Path.Combine(production,"production-runtime.flag")) && File.Exists(Path.Combine(production,"bridge.py")) && Directory.Exists(Path.Combine(production,"Backend")))return production;
    if(test){var stage=Path.Combine(baseDir,"LEO-Coach-4.6-Klassik-Abnahme");if(File.Exists(Path.Combine(stage,"isolated-test.flag"))&&File.Exists(Path.Combine(stage,"bridge.py")))return stage;}
    return File.Exists(Path.Combine(runtime,"bridge.py")) && File.Exists(Path.Combine(runtime,"isolated-test.flag")) && Directory.Exists(Path.Combine(runtime,"Backend")) ? runtime : baseDir;
   }
@@ -95,7 +95,7 @@ namespace Leo {
    var lineupCards=args.Contains("--selftest-lineup-cards");
    var smoke=args.Contains("--selftest"); if(args.Contains("--selftest-native-handoff")){Board.TestNative46();return 0;} var researchSmoke=args.Contains("--selftest-research");
    try{
-    var model=Read(); var app=new Application();WolkeTheme.Apply(app);var w=new Board(model); if(args.Contains("--selftest-production")){if(File.Exists(Path.Combine(Root,"isolated-test.flag"))||model.xi==null||model.xi.Length!=11||model.tactics==null||model.tactics.Length==0)throw new IOException("Produktivdaten fehlen."); File.WriteAllText(Path.Combine(Root,"Production-UI-Test.txt"),model.club+" | "+model.day+" | "+model.xi.Length+" | "+model.tactics.Length+" | "+model.revision);w.Close();return 0;}
+    var model=Read(); var app=new Application();WolkeTheme.Apply(app);var w=new Board(model); if(args.Contains("--selftest-reader48")){w.TestReaderSources48();return 0;} if(args.Contains("--selftest-new-ui")){w.TestNewUi48();return 0;} if(args.Contains("--selftest-production")){if(File.Exists(Path.Combine(Root,"isolated-test.flag"))||model.xi==null||model.xi.Length!=11||model.tactics==null||model.tactics.Length==0)throw new IOException("Produktivdaten fehlen."); File.WriteAllText(Path.Combine(Root,"Production-UI-Test.txt"),model.club+" | "+model.day+" | "+model.xi.Length+" | "+model.tactics.Length+" | "+model.revision);w.Close();return 0;}
     if(researchSmoke){w.TestResearch46();File.WriteAllText(Path.Combine(Root,"Research-UI-Test.txt"),"OK: CPU research source, controls, robust ranking, uncertainty.");return 0;} if(chatSmoke){w.TestCoachChat45(false);return 0;}
     if(playerDev){w.TestPlayerDevelopment45();return 0;}
     if(lineupCards){w.TestLineupCards45();return 0;}
@@ -115,7 +115,7 @@ namespace Leo {
       w.TestFinalExtras42();
       w.TestTrainingPilot44();
       w.TestOffense44();w.TestResearch46();w.TestCoverage46();w.TestTeamCompass46();w.TestNextOpponent465();w.TestNavigation466();w.TestSynergy467();
-      File.WriteAllText(Path.Combine(Root,"Native-Layouttest.txt"),"OK: LEO 4.6; FMF catalog and CPU research; KI-Trainingsvertrag, lokale Quellen, Pflicht-Erholung, Abschlusssaldo und Defensive-5; Kaderatmosphäre, Gegentorszenen, Reaktionsfenster und Kabinenzettel; native launch; LAB-WPF-Brücke; named blank-plan training roundtrip; EIGENES TEAM 11+9; current tactic snapshot and archive; six Classic views embedded in one window; career training storage verified; Wölkchen cross map and patterns; Astra layer, minute and player filters, duo count, data gaps, effect player selection and reversible bench swap; player drag identity; individual maps; Zipper Duo and Fingerprint; training recovery including consecutive fixtures; pin and resize toggles; compact and 3440x1440 render; Analyse gallery, goals & assists reports, local API connect, verified shot types and preserved FM/LEO progressive distinction.");
+      File.WriteAllText(Path.Combine(Root,"Native-Layouttest.txt"),"OK: LEO 4.6; FMF catalog and CPU research; KI-Trainingsvertrag, lokale Quellen, Pflicht-Erholung, Abschlusssaldo und Defensive-5; Kaderatmosphäre, Gegentorszenen, Reaktionsfenster und Kabinenzettel; native launch; LAB-WPF-Brücke; named blank-plan training roundtrip; Eigenes Team 11+9; current tactic snapshot and archive; six Classic views embedded in one window; career training storage verified; Wölkchen cross map and patterns; Astra layer, minute and player filters, duo count, data gaps, effect player selection and reversible bench swap; player drag identity; individual maps; Zipper Duo and Fingerprint; training recovery including consecutive fixtures; pin and resize toggles; compact and 3440x1440 render; Analyse gallery, goals & assists reports, local API connect, verified shot types and preserved FM/LEO progressive distinction.");
       return 0;
     }
     w.ContentRendered+=(sender,eventArgs)=>{w.StartShadowWatcher();w.StartLeagueReference472();};
@@ -134,7 +134,7 @@ namespace Leo {
   void CheckOfflineSnapshot(){
    try{
     string db=Path.Combine(Start.Backend(),@"Daten\fm-save-snapshots.sqlite3");
-    string stamp=FileStamp(db)+"|"+FileStamp(Path.Combine(Start.Backend(),@"Daten\save-shadows\watch.json"));
+    string stamp=FileStamp(db)+"|"+FileStamp(Path.Combine(Start.Backend(),@"Daten\save-shadows\watch.json"))+"|"+FileStamp(Path.Combine(Start.Backend(),@"Daten\woelkchen-club.json"));
     if(stamp==snapshotStamp)return;
     var current=Start.Read();
     if(current.tactics==null)return;
@@ -190,7 +190,7 @@ namespace Leo {
   static StackPanel Stack(){return new StackPanel();}
   public Board(Payload data){
     model=data;marked=data.chosen;tactic=marked<0?0:marked; snapshotStamp=FileStamp(Path.Combine(Start.Backend(),@"Daten\fm-save-snapshots.sqlite3")); snapshotStamp=FileStamp(Path.Combine(Start.Backend(),@"Daten\fm-save-snapshots.sqlite3"));
-    Title=Start.ModelAllowed?"LEO Coach 4.7.2 - Woelkchen Design":"LEO Coach 4.7.2 - Klassik (KI pausiert)";Width=1450;Height=970;MinWidth=1060;MinHeight=780;
+    Title=Start.ModelAllowed?"LEO Coach 4.8.5 - Woelkchen Design":"LEO Coach 4.8.5 - Klassik (KI pausiert)";Width=1450;Height=970;MinWidth=1060;MinHeight=780;
     Background=BG;Foreground=Text;FontFamily=new FontFamily("Segoe UI");Content=shell;
     Build();
   }
@@ -219,7 +219,7 @@ namespace Leo {
     mode.Children.Add(Btn("Mit Ball",!defending&&!combined,()=>{combined=false;defending=false;Build();}));
     mode.Children.Add(Btn("Ohne Ball",defending&&!combined,()=>{combined=false;defending=true;Build();}));
     mode.Children.Add(Btn("MB + OB",combined&&!averaged,()=>{combined=true;averaged=false;Build();}));
-    mode.Children.Add(Btn("Kombiniert",combined&&averaged,()=>{combined=averaged=true;Build();}));
+    mode.Children.Add(Btn("Kombiniert",combined&&averaged,()=>{combined=averaged=true;tacticZoneOverlay=false;tacticAnchorView=false;tacticRoleZones=false;Build();}));
    }
    var api=DevApiHeader42();DockPanel.SetDock(api,Dock.Right);actions.Children.Add(api);
    actions.Children.Add(mode);Add(stage,actions,1);
@@ -229,10 +229,10 @@ namespace Leo {
    work.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1,GridUnitType.Star)});
    if(embeddedPage==null&&!labOpen&&!home&&!training&&!hub){
    if(roster)DraftLeo(work);
-   else if(model.tactics.Length>0){Add(work,PitchPanel(),0);Add(work,Sidebar(),0,2);}
+   else if(model.tactics.Length>0){var tacticUi=TacticWorkspaceLeo();Grid.SetColumnSpan(tacticUi,3);Add(work,tacticUi,0);}
    else Add(work,B(T("Für diese Karriere ist noch keine Aufstellung oder Taktik bestätigt. Andere Module bleiben verfügbar.",16,Muted),Panel),0);
    }
-   Add(stage,embeddedPage=="combo467"?SynergyPanel467("combo"):embeddedPage=="opponent465"?NextOpponentPanel465():embeddedPage=="dynamics"?KaderAtmosphaere42(kader42):embeddedPage!=null?EmbeddedBody():labOpen?LabBody():home?WolkeHome():training?TrainingView():hub?HubBody():(UIElement)work,2);
+   Add(stage,embeddedPage=="squad48"?SquadOverview48():embeddedPage=="combo467"?SynergyPanel467("combo"):embeddedPage=="opponent465"?NextOpponentPanel465():embeddedPage=="dynamics"?KaderAtmosphaere42(kader42):embeddedPage!=null?EmbeddedBody():labOpen?LabBody():home?WolkeHome():training?TrainingView():hub?HubBody():(UIElement)work,2);
    var footer=T(saveNotice+"  /  FM "+model.build+"  /  Save-Stand, kein Live-Menü. Unbekannte Werte werden nicht geraten.",11,Muted);
    footer.Margin=new Thickness(0,12,0,0);Add(stage,footer,3);
   }

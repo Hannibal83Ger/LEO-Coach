@@ -1009,6 +1009,864 @@
           }
         ]
       }
+    },
+    "/matcharchive/status": {
+      "get": {
+        "summary": "Lossless native match archive and semantic coverage",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/datawatch/status": {
+      "get": {
+        "summary": "Current revision freshness and integrity check status",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/database/status": {
+      "get": {
+        "summary": "Readability and schema versions of known offline stores",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/club/dashboard": {
+      "get": {
+        "summary": "Versioned club and finance catalogue for the accepted career",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/career/snapshots": {
+      "get": {
+        "summary": "Local archived snapshot history for the selected career",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/mystic/status": {
+      "get": {
+        "summary": "Aggregated statistics and evidence coverage from the active archive branch",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/scouting": {
+      "get": {
+        "summary": "Coverage of the active scouting index",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/scouting/players": {
+      "get": {
+        "summary": "Search the active scouting index (page, q, pos, sort)",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/scouting/players/{row_id}": {
+      "get": {
+        "summary": "Indexed player by source-local row ID, with normalized attributes",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "row_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/gem/status": {
+      "get": {
+        "summary": "Coverage of the active GEM input; no reranking",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/archive/status": {
+      "get": {
+        "summary": "Completed fixtures and branch inventory for the accepted career",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/archive/matches": {
+      "get": {
+        "summary": "Completed fixtures on one career branch (offset, limit, branch)",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/archive/matches/{match_id}": {
+      "get": {
+        "summary": "Available revisions and evidence for one archived fixture",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/archive/matches/{match_id}/{kind}": {
+      "get": {
+        "summary": "One verified archived evidence category (revision, offset, limit, side)",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/training": {
+      "get": {
+        "summary": "Cached saved calendar and local drafts (kind: saved, draft, templates, native_drafts; offset, limit)",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/training/sessions": {
+      "get": {
+        "summary": "The existing FM27 training session catalogue",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/players/{uid}/dossier": {
+      "get": {
+        "summary": "Accepted-career dated player dossier (native player UID)",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/squad/atmosphere": {
+      "get": {
+        "summary": "Dated selected-squad morale and contract-status evidence",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/standards/penalties": {
+      "get": {
+        "summary": "Dated recorded penalty attributes and a local workshop draft",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/defensive/review": {
+      "get": {
+        "summary": "Saved recent matches, zones and repeated defensive evidence",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/training/context": {
+      "get": {
+        "summary": "Bounded, scoped training context and explicit missing evidence",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/archive/matches/{match_id}/evidence": {
+      "get": {
+        "summary": "Bounded normalized match evidence, pass chains and documented goal context",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/standards": {
+      "get": {
+        "summary": "Saved standard routines or locally authored plans (kind, offset, limit)",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/lab/status": {
+      "get": {
+        "summary": "/lab/status",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/lab/experiments": {
+      "get": {
+        "summary": "/lab/experiments",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        }
+      }
+    },
+    "/lab/experiments/{id}": {
+      "get": {
+        "summary": "/lab/experiments/{id}",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/lab/experiments/{id}/report": {
+      "get": {
+        "summary": "/lab/experiments/{id}/report",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/lab/experiments/{id}/evidence": {
+      "get": {
+        "summary": "/lab/experiments/{id}/evidence",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/lab/experiments/{id}/differences": {
+      "get": {
+        "summary": "/lab/experiments/{id}/differences",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/lab/experiments/{id}/candidates": {
+      "get": {
+        "summary": "/lab/experiments/{id}/candidates",
+        "security": [
+          {
+            "readBearer": []
+          }
+        ],
+        "x-leo-scope": "READ",
+        "responses": {
+          "200": {
+            "description": "Result"
+          },
+          "403": {
+            "description": "Invalid authorization or loopback origin"
+          },
+          "404": {
+            "description": "Unknown route or resource"
+          },
+          "503": {
+            "description": "Required local data unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
     }
   },
   "components": {

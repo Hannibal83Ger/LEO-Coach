@@ -54,8 +54,9 @@ namespace Leo {
   void RouteLeo(bool squad){EndEmbedded();home=training=hub=labOpen=false;roster=squad;Build();}
   void Insights(int k){mode=k;RevealNav466(k);SetHub();}
   UIElement Rail(){
-   var s=Stack();s.Children.Add(T("LEO COACH",24,Text,true));s.Children.Add(T("4.7.2    /    WÖLKCHEN DESIGN",11,Coral,true));s.Children.Add(T("OFFLINE  /  LOKALER DATENSTAND",10,Muted,true));Gap(s,19);
+   var s=Stack();s.Children.Add(T("LEO COACH",24,Text,true));s.Children.Add(T("4.8.5    /    WÖLKCHEN DESIGN",11,Coral,true));s.Children.Add(T("OFFLINE  /  LOKALER DATENSTAND",10,Muted,true));Gap(s,19);
    WideBtn(s,"Klubzentrale",home&&!labOpen,NavHome);
+   WideBtn(s,"Mannschaft",IsEmbedded("squad48"),OpenSquad48);
    WideBtn(s,"Aufstellung",roster&&!home&&!labOpen&&!training&&!hub,()=>RouteLeo(true));
    WideBtn(s,"Taktik",embeddedPage==null&&!roster&&!home&&!labOpen&&!training&&!hub,()=>RouteLeo(false));
    BuildAnalysisNav466(s);

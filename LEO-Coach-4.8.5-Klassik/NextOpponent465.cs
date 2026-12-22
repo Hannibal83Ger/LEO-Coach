@@ -27,9 +27,9 @@ namespace Leo {
    var root=Stack();root.Children.Add(T("MATCHDAY  /  GEGNERANALYSE",13,Mint,true));Gap(root,6);
    root.Children.Add(T("Nächster Gegner",30,Text,true));
    root.Children.Add(T("Taktische Matchups, Handlungsideen und Risiken. CPU-berechnet; kein LLM, keine automatische FM-Änderung.",13,Muted));Gap(root,8);
-   var schedule=(model.club_info?.future??Array.Empty<WolkeFixture>()).Where(f=>f!=null&&String.CompareOrdinal(f.day,model.day)>0&&!String.IsNullOrEmpty(f.name)).OrderBy(f=>f.day).ThenBy(f=>f.name).ThenBy(f=>f.competition_id).ToArray();
+   var schedule=(model.club_info?.future??Array.Empty<WolkeFixture>()).Where(f=>f!=null&&String.CompareOrdinal(f.day,model.day)>=0&&!String.IsNullOrEmpty(f.name)).OrderBy(f=>f.day).ThenBy(f=>f.name).ThenBy(f=>f.competition_id).ToArray();
    var options=new WrapPanel();options.Margin=new Thickness(0,0,0,7);root.Children.Add(options);
-   var fi=DarkSelect(345,schedule.Length==0?new[]{"Kein zukünftiger Termin belegt"}:schedule.Select(f=>f.day+" | "+f.name+" | "+(f.home?"H":"A")).ToArray(),0);
+   var fi=DarkSelect(345,schedule.Length==0?new[]{"Kein zukünftiger Termin belegt"}:schedule.Select(f=>f.day+" | "+f.name+" | "+(f.neutral==true?"N":f.home?"H":"A")).ToArray(),0);
    var tac=DarkSelect(360,new[]{"Startelf / natürliche Positionen"}.Concat(model.tactics.Select(x=>x.name)).ToArray(),marked>=0&&marked<model.tactics.Length?marked+1:0);
    options.Children.Add(fi);options.Children.Add(tac);
    var panel=Stack();root.Children.Add(panel);

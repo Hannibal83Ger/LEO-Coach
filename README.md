@@ -1,6 +1,6 @@
 # LEO Coach — Football Intelligence, locally on your PC
 
-**Public source preview · Classic 4.7.5 internal beta / AI 2.0 experimental.**
+**Public source preview · Classic 4.8.5 milestone / internal beta / AI 2.0 experimental.**
 
 LEO Coach is an unofficial Football Manager companion. Its goal is to take the raw facts already available in a local save and turn them into useful, understandable scouting and coaching decisions. It is not a game replacement, official editor or live-memory cheat. The coach remains the decision-maker.
 
@@ -12,11 +12,17 @@ LEO Coach is an unofficial Football Manager companion. Its goal is to take the r
 - **Knowledge graph and experience:** 59 conceptual football modules, scoped memory, source-linked research, self-critique and reviewed feedback. Community evidence is patch/protocol-dependent; it cannot establish a causal rule on its own.
 - **Privacy:** every analysis is tied to a career, revision, date, and where applicable team, competition, fixture and player identities. Never mix club and national-team data or infer an event when the source has none. Local models and datasets stay on the user's own computer.
 
+## FM27 read-only Reader 2.0
+
+The standalone [FM27-Reader](https://github.com/Hannibal83Ger/FM27-Reader) provides the version-pinned Windows Game Pass reader, separate save/menu/match identity scopes, experimental training-calendar decoding, and lossless MatchLens recording ingestion. MatchLens is a separate optional MIT-licensed project, installed from its official release; no game code or binaries are redistributed. The current Coach data watch refreshes accepted save revisions, checks on API startup and after seven in-game days when a validated live date is available, and never silently mixes data across careers or dates. The fresh-save watcher still needs multi-match endurance testing.
+
+See [Reader integration and scope](docs/READER-2.0.md).
+
 ## Repository layout
 
 | Directory | Contents |
 | --- | --- |
-| `LEO-Coach-4.7-Klassik/` | Windows WPF native interface, Python backend, role and scouting logic |
+| `LEO-Coach-4.8.5-Klassik/` | Windows WPF native interface, Python backend, role/scouting, data watch, club/squad/tactic UI, reader projections |
 | `Leo_KI_Modul/` | local rule-based coach, validated proposals, decision memory and legacy bridges |
 | `LEO_KI_2.0/` | experimental tool-using agent, RAG, knowledge graph, research and model orchestration |
 | `docs/` | architecture, development roadmap, data requirements, attribution and verification |

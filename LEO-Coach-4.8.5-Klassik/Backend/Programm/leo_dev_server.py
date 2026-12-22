@@ -62,6 +62,7 @@ def main():
     parser.add_argument("--stdin-stop", action="store_true", help="Stop when the parent closes stdin")
     parser.add_argument("--read-only", action="store_true", help="Do not expose LAB writes")
     parser.add_argument("--astra", action="store_true", help="Separate local read-only connection for Astra")
+    parser.add_argument("--live-pid",type=int)
     a = parser.parse_args()
     if not 0 <= a.port <= 65535:
         parser.error("port outside 0..65535")
@@ -84,6 +85,11 @@ def main():
         os.umask(0o077)
         with exclusive(discovery.with_suffix(".lock")):
             api=API(root,port=a.port,discovery_file=discovery,enable_lab_write=not a.read_only)
+            from datawatch49 import start_watch,live_day_scoped
+            reader_dir=Path(os.environ.get("LEO_READER_ROOT",str(Path(__file__).resolve().parents[3]/"FM27-Reader"))).expanduser()
+            datawatch_stop=start_watch(root,lambda:live_day_scoped(root,a.live_pid,reader_dir),period_seconds=30)
+            from matcharchive_watch49 import start as start_matcharchive
+            archive_stop=start_matcharchive()
             try:
                 # The discovery record is not printed. Parent can request shutdown via EOF.
                 if os.name!="nt":
@@ -96,6 +102,8 @@ def main():
             except KeyboardInterrupt:
                 pass
             finally:
+                archive_stop.set()
+                datawatch_stop.set()
                 api.close()
     except (OSError,ValueError,TypeError) as e:
         print("LEO Developer API: " + type(e).__name__ + ". Check port, permissions and data folder.",file=sys.stderr)

@@ -35,38 +35,21 @@ def present(player,season,club,team):
              contract_end=con.get("end"))
 
 def report(root):
- from source_plan341 import accepted
- from wolke_store import club_profile,career_key
- doc=accepted(root); club=club_profile(root,doc)
- src=doc["source"];team=doc["team"];cid,tid=team["club_uid"],team["team_id"]
- unavailable=dict(error="Kein verifizierter, karrieregebundener Kaderkatalog verfügbar.",save_day=src["game_date"])
- if not club or not club.get("players"):return unavailable
- watch=json.loads((root/"save-shadows"/"watch.json").read_bytes()); anchor=Path(watch["active"])
- if not anchor.is_absolute():return unavailable
- key=hashlib.sha256(os.path.normcase(str(anchor.resolve())).encode()).hexdigest()
- career=watch["careers"].get(key[:24])
- if not isinstance(career,dict) or career_key(doc)!=key:return unavailable
- hashes=set(career.get("seen_digests",[]));hashes.add(career.get("digest"))
- name="Fortuna-Save-Katalog-20261220T224816.sqlite"
- for p in (root/name,Path(__file__).resolve().parent.parent/"LEO-Coach-4.1"/"Backend"/"Daten"/name):
-  if not p.is_file() or any(p.with_name(p.name+s).exists() for s in ("-wal","-shm","-journal")):continue
-  with closing(sqlite3.connect(p.resolve().as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
-   db.execute("pragma trusted_schema=off")
-   meta={k:json.loads(v) for k,v in db.execute("select key,payload from source")}
-   day=meta.get("game_date","")
-   if meta.get("sha256") not in hashes or meta.get("edition")!="FM27" or meta.get("build")!=src["build"] or day!=club["date"] or day>src["game_date"]:continue
-   players=[]
-   uids=sorted({r["uid"] for r in club["players"] if number(r.get("uid"),4294967294,1) is not None})
-   for uid in uids:
-    rows=read_index(db,"players",uid)
-    if len(rows)!=1:continue
-    a=rows[0]
-    if a.get("uid")!=uid or (a.get("team_club_uid") or a.get("club_uid"))!=cid or a.get("team_id")!=tid or a.get("team_slot")!=0:continue
-    if not a.get("name"):continue
-    players.append(present(a,read_index(db,"player_season_stats",uid),cid,tid))
-   return dict(day=day,save_day=src["game_date"],build=src["build"],roster_total=len(uids),
-               players=players,mentoring=db.execute("select state from dataset where name='mentoring'").fetchone()==("ok",))
- return unavailable
+    from source_plan341 import accepted
+    from datawatch49 import active
+    doc=accepted(root);data=active(root,doc)
+    if not data:return dict(error="Kein aktueller, exakt revisionsgebundener Kaderkatalog.",save_day=doc["source"]["game_date"])
+    out=[]
+    for p in data.get("dossiers",{}).values():
+        st=p.get("squad_status")
+        stat=next((x for x in p["season"] if x.get("kind")=="league"),{})
+        m=number(p.get("morale"),20,1);a=p.get("attrs",{});per=p.get("personality",{})
+        out.append(dict(uid=p["uid"],name=p["name"],positions=p["positions"],status=STATUS.get(st,st if st not in ("UNKNOWN",None) else None),
+            senior=st in ("STAR_PLAYER","IMPORTANT_PLAYER","REGULAR_STARTER"),morale=m,morale_label=(MORALE[m] or None) if m is not None else None,
+            minutes=number(stat.get("minutes"),10000),starts=number(stat.get("starts"),100),subs=number(stat.get("substitute_appearances"),100),
+            leadership=number(a.get("leadership"),20,1),teamwork=number(a.get("teamwork"),20,1),
+            adaptability=number(per.get("adaptability"),20,1),professionalism=number(per.get("professionalism"),20,1),joined=p.get("joined"),contract_end=p.get("contract_end")))
+    return dict(day=data["date"],save_day=data["date"],build=data["build"],revision=data["revision"],roster_total=len(out),players=out,mentoring=False,mentoring_status="Nicht in diesem Katalog; kein Schluss aus fehlenden Daten.")
 
 if __name__=="__main__":
  try:

@@ -11,7 +11,7 @@ namespace Leo{
   [DataMember] public int new_matches,new_versions,available;
  }
  public partial class Board{
-  static bool AstraArchiveFrozen => File.Exists(Path.Combine(Start.AppRoot,"isolated-test.flag")) || File.Exists(Path.Combine(Start.Backend(),@"Daten\freeze-design-test.flag"));
+  static bool AstraArchiveFrozen => SaveWatchFrozen49();
   async void ArchiveNow(){
    if(AstraArchiveFrozen||archiving)return;
    archiving=true;archiveNotice="Archivierung läuft im Hintergrund.";Build();

@@ -59,7 +59,7 @@ namespace Leo {
      var tick=T(i.ToString()+"′",10,Muted);Canvas.SetLeft(tick,ix-7);Canvas.SetTop(tick,D+9);c.Children.Add(tick);
     }
     CurveLine(c,x,L,R,U,D,stop,max,Mint);CurveLine(c,y,L,R,U,D,stop,max,Coral);
-    var label=T("●  EIGENES TEAM    /    ●  "+m.name,11,Muted,true);Canvas.SetLeft(label,48);Canvas.SetTop(label,225);c.Children.Add(label);
+    var label=T("●  Eigenes Team    /    ●  "+m.name,11,Muted,true);Canvas.SetLeft(label,48);Canvas.SetTop(label,225);c.Children.Add(label);
     if(x.Length+y.Length==0){var missing=T("Keine Einzel-xG-Werte belegt",15,Gold,true);Canvas.SetLeft(missing,175);Canvas.SetTop(missing,92);c.Children.Add(missing);}
     return c;
   }

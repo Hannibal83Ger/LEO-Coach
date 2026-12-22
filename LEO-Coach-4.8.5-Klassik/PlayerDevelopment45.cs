@@ -126,7 +126,7 @@ namespace Leo {
     var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(100)};
     timer.Tick+=(o,e)=>{
      if(busy&&DateTime.UtcNow<limit)return;
-     if(busy||last?.player!="Demo player"||last.played.Length<2||last.catalogue_date==null||panel.Children.Count<5)
+     if(busy||String.IsNullOrWhiteSpace(last?.player)||last.played.Length<2||last.catalogue_date==null||panel.Children.Count<5)
       fail="Entwicklungsakte UI: "+status.Text;
      w.Close();
     };

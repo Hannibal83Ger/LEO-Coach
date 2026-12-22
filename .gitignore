@@ -26,3 +26,12 @@ chatdaten/
 **/Forschungsquellen*/
 **/Nacht-Snapshot*/
 **/Forschungsnacht*/
+
+*.fmlens
+*.pending
+*.lock
+*.lease.json
+*lease*.json
+**/Testdaten/
+**/MatchLens-Archiv/
+FM27-Reader/

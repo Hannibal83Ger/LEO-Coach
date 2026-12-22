@@ -158,7 +158,7 @@ def read(root,path,lab_routes=()):
     if path=="/health":
         return 200,{"schema":SCHEMA,"state":"ok"}
     if path=="/version":
-        return 200,{"schema":SCHEMA,"developer_api":VERSION,"leo_coach":"4.4","edition":"woelkchen-design"}
+        return 200,{"schema":SCHEMA,"developer_api":VERSION,"leo_coach":"4.8.5","edition":"woelkchen-design"}
     if path=="/modules":
         return 200,{"schema":SCHEMA,"modules":list(MODULES),"developer":["reader","coverage","tactics","lineup","roles","lab"],
                     "views":{"klubzentrale":"/club/dashboard","aufstellung":"/lineup","taktik":"/tactics","data_center":"/archive/matches","training":"/training","standards":"/standards","scouting":"/scouting","gem":"/gem/status","mystic":"/mystic/status","verlauf":"/career/snapshots","daten":"/database/status"}}

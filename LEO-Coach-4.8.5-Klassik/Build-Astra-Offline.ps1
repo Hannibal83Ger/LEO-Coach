@@ -1,4 +1,4 @@
-param([string]$Root=$PSScriptRoot,[string]$OutputName='LEO Coach 4.4 Woelkchen Design.exe',[switch]$ClassicOnly)
+param([string]$Root=$PSScriptRoot,[string]$OutputName='LEO Coach 4.8.5.exe',[switch]$ClassicOnly)
 $ErrorActionPreference='Stop'
 $Root=(Resolve-Path -LiteralPath $Root).Path
 Add-Type -Path (Join-Path $PSHOME 'Microsoft.CodeAnalysis.dll')
@@ -16,7 +16,7 @@ foreach($f in Get-ChildItem -LiteralPath $Root -File -Filter '*.cs'){
 }
 $options=[Microsoft.CodeAnalysis.CSharp.CSharpCompilationOptions]::new([Microsoft.CodeAnalysis.OutputKind]::WindowsApplication)
 $options=$options.WithOptimizationLevel([Microsoft.CodeAnalysis.OptimizationLevel]::Release).WithPlatform([Microsoft.CodeAnalysis.Platform]::X64).WithDeterministic($true)
-$c=[Microsoft.CodeAnalysis.CSharp.CSharpCompilation]::Create('LEO Coach 4.7.2',$trees,$refs,$options)
+$c=[Microsoft.CodeAnalysis.CSharp.CSharpCompilation]::Create('LEO Coach 4.8.5',$trees,$refs,$options)
 $m=[IO.MemoryStream]::new()
 $res=$c.Emit($m)
 $res.Diagnostics|Where-Object Severity -in 'Warning','Error'|ForEach-Object {$_.ToString()}

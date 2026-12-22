@@ -11,12 +11,19 @@ using System.Collections.Generic;
 
 namespace Leo {
  [DataContract] public class WolkeClubData{
-  [DataMember] public string date,manager,minute_scope;
+  [DataMember] public string date,manager,minute_scope,freshness,revision;
+  [DataMember] public int? historical_rank;
+  [DataMember] public WolkeLeagueTable league_table;
+  [DataMember] public WolkeFacilities facility;
   [DataMember] public double? age,balance,renown;
   [DataMember] public WolkeClubPlayer[] players;
   [DataMember] public WolkeFixture[] future;
   [DataMember] public WolkeFinance[] finance;
  }
+ [DataContract] public class WolkeLeagueTable{ [DataMember] public int? position,points,played,competition_id; [DataMember] public string competition; }
+ [DataContract] public class WolkeFacilities{ [DataMember] public WolkeFacility academy_coaching,corporate_facilities,youth_recruitment; }
+ [DataContract] public class WolkeFacility{ [DataMember] public int? raw; [DataMember] public WolkeFacilityLabel label; }
+ [DataContract] public class WolkeFacilityLabel{ [DataMember] public int? code; [DataMember] public string label; }
  [DataContract] public class WolkeClubPlayer{
   [DataMember] public string name,positions,end;
   [DataMember] public double? age,wage,market,minutes,goals,assists,rating;
@@ -28,6 +35,7 @@ namespace Leo {
   [DataMember] public int competition_id;
   [DataMember] public int? season;
   [DataMember] public bool home;
+  [DataMember] public bool? neutral;
  }
  [DataContract] public class WolkeFinance{
   [DataMember] public string month;
@@ -43,8 +51,9 @@ namespace Leo {
    if(!v.HasValue)return "nicht belegt";
    double q=v.Value;return Math.Abs(q)>=1e6?(q/1e6).ToString("0.##",German)+" Mio.":q.ToString("N0",German);
   }
+  static string FixtureVenue(WolkeFixture f)=>f.neutral==true?"Neutral":f.home?"Heim":"Auswärts";
   static string FixtureName(WolkeFixture f)=>String.IsNullOrWhiteSpace(f.name)?"Gegner nicht belegt":f.name;
-  UIElement WolkeHome(){
+  UIElement WolkeHomeDetails(){
    var info=WolkeReadClub();LoadHub();
    var games=matches??new MatchView[0];var recent=games.OrderByDescending(g=>g.day).ToArray();
    var latest=recent.FirstOrDefault();
@@ -92,8 +101,8 @@ namespace Leo {
    var next=forecast.FirstOrDefault();int? until=null;
    if(next!=null&&DateTime.TryParseExact(next.day,"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,out var fixture)&&DateTime.TryParseExact(model.day,"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,out var snapshot))until=(fixture-snapshot).Days;
    Card("NÄCHSTER GEGNER",next==null?"Termin nicht belegt":FixtureName(next),
-     next==null?"Kein offener Termin im Katalog":next.day+"  ·  "+(next.home?"Heim":"Auswärts")+(until.HasValue?"  ·  "+until+" Tage":""),
-     ()=>{var x=Stack();foreach(var z in forecast)Note(x,z.day+" · "+FixtureName(z),(z.competition??"Wettbewerbs-ID "+z.competition_id)+(z.home?" · Heim":" · Auswärts"),Sky);return x;});
+     next==null?"Kein offener Termin im Katalog":next.day+"  ·  "+FixtureVenue(next)+(until.HasValue?"  ·  "+until+" Tage":""),
+     ()=>{var x=Stack();foreach(var z in forecast)Note(x,z.day+" · "+FixtureName(z),(z.competition??"Wettbewerbs-ID "+z.competition_id)+(" · "+FixtureVenue(z)),Sky);return x;});
    Card("FORMKURVE",recent.Length==0?"Nicht belegt":recent.Take(10).Count(z=>z.gf>z.ga)+" Siege",
     "Letzte "+recent.Take(10).Count()+" archivierte Ergebnisse",()=>{var x=Stack();foreach(var z in recent.Take(10))Note(x,z.gf+" : "+z.ga+"  "+z.name,z.day,Gold);return x;},form);
    Card("HANDLUNGSBEDARF",expiring.Length+" auslaufend",

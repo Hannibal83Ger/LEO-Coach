@@ -36,6 +36,7 @@ namespace Leo {
    }
    Paint44();
    var btns=new WrapPanel();s.Children.Add(btns);
+   btns.Children.Add(Btn("Reader 2.0 / Matchquellen",true,OpenReaderSources48));
    async void PrepareAstra44(){
     if(mcpBusy44)return;
     if(MessageBox.Show(w,"Einen getrennten Nur-Lese-Dienst auf diesem PC starten? Dadurch wird Astra nicht automatisch verbunden und nichts in die Cloud gesendet.","Lokalen Astra-Zugriff vorbereiten",MessageBoxButton.YesNo,MessageBoxImage.Question)!=MessageBoxResult.Yes)return;

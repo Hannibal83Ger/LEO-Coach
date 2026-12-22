@@ -11,7 +11,8 @@ namespace Leo {
   bool devApiClosingHook;
   string devApiNote="API ist optional. Sie startet nur auf diesem PC.";
   ProcessStartInfo DevApiCommand(string command, string extras=""){
-   var p=Path.Combine(Start.Backend(),"Programm"); if(File.Exists(Path.Combine(Start.AppRoot,"isolated-test.flag"))){if(extras.Contains("--astra"))throw new InvalidOperationException("Externe Astra-Verbindung im Teststand gesperrt.");extras+=" --discovery \""+Path.Combine(Start.AppRoot,"dev-api-test-lease.json")+"\"";if(command=="serve")extras+=" --port 0 --read-only";}
+   var p=Path.Combine(Start.Backend(),"Programm"); extras+=" --root \""+Path.Combine(Start.Backend(),"Daten")+"\""; if(File.Exists(Path.Combine(Start.AppRoot,"isolated-test.flag"))){if(extras.Contains("--astra"))throw new InvalidOperationException("Externe Astra-Verbindung im Teststand gesperrt.");extras+=" --discovery \""+Path.Combine(Start.AppRoot,"dev-api-test-lease.json")+"\"";if(command=="serve")extras+=" --port 0 --read-only";}
+   if(command=="serve"){var fm=Process.GetProcessesByName("fm");if(fm.Length==1)extras+=" --live-pid "+fm[0].Id;foreach(var q in fm)q.Dispose();}
    return new ProcessStartInfo(Path.Combine(p,"runtime","python.exe"),
      "-B -X utf8 \""+Path.Combine(p,"leo_dev_server.py")+"\" "+command+" "+extras){
      UseShellExecute=false,CreateNoWindow=true,WindowStyle=ProcessWindowStyle.Hidden,

@@ -13,6 +13,8 @@ from source_plan341 import accepted, team_archive_context
 
 SCHEMA = "leo.developer.v1"
 ROUTES = {("GET", path): description for path, description in {
+    "/matcharchive/status": "Lossless native match archive and semantic coverage",
+    "/datawatch/status": "Current revision freshness and integrity check status",
     "/database/status": "Readability and schema versions of known offline stores",
     "/club/dashboard": "Versioned club and finance catalogue for the accepted career",
     "/career/snapshots": "Local archived snapshot history for the selected career",
@@ -334,6 +336,22 @@ def route(root, path, query=""):
             from training44 import context
             p=context(root)
             return response("training_evidence_bundle",{"context":p})
+        if path=="/matcharchive/status":
+            args(query,())
+            from matcharchive_watch49 import summary
+            s=summary()
+            if not isinstance(s,dict):return unavailable("matcharchive_unavailable")
+            allowed=("state","archives","bytes","semantic_frames","counts","failed_sources","origins","last_import_utc","integrity_checked")
+            return response("lossless_native_match_archive",{"archive":{k:s[k] for k in allowed if k in s}})
+        if path=="/datawatch/status":
+            args(query,())
+            from datawatch49 import active,load,identity
+            ident=identity(accepted(root),root)
+            status=load(root/"datawatch-status.json") or {}
+            allowed=("result","date","revision","build","club_uid","team_id","coverage","checked_at","live_day","save_age_game_days","age_status","live_date_quality","crosscheck","last_deep_check_game_day")
+            if status.get("revision")!=ident.get("revision"):status={}
+            current=active(root) is not None
+            return response("cpu_datawatch",{"current_catalogue":current,"accepted_revision":ident.get("revision"),"accepted_date":ident.get("date"),"status":{k:status[k] for k in allowed if k in status}},state="available" if current else "unavailable")
         if path=="/database/status":
             args(query,())
             return database(root)

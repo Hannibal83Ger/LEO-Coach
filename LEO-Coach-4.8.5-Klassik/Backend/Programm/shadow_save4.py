@@ -52,7 +52,19 @@ def original(p):
     inherited=(HERE.parents[2]/"LEO-Coach-4.2-Woelkchen-Design"/"Backend"/"Daten"/"save-shadows").resolve()
     allowed={(data/"save-shadows").resolve(),inherited}
     if p.parent.parent.resolve() not in allowed:
-        return p
+        # A copied, explicit test-root watch may point at one existing accepted
+        # shadow. Read only that file; never switch roots or infer other saves.
+        try:
+            watch=read_json(data/"save-shadows"/"watch.json",{})
+            anchor=Path(watch.get("active",""))
+            if not anchor.is_absolute():return p
+            key=hashlib.sha256(os.path.normcase(str(anchor.resolve())).encode("utf-8")).hexdigest()[:24]
+            entry=watch.get("careers",{}).get(key,{})
+            if not entry.get("working") or Path(entry["working"]).resolve()!=p or p.parent.name!=key:return p
+            origin=read_json(p.with_suffix(".origin.json"),{})
+            if not origin.get("anchor") or Path(origin["anchor"]).resolve()!=anchor.resolve():return p
+            return anchor
+        except (OSError,ValueError,TypeError,KeyError):return p
     if not re.fullmatch(r"[a-f0-9]{24}",p.parent.name):return p
     entry=read_json(p.with_suffix(".origin.json"),{})
     return Path(entry["anchor"]) if entry.get("anchor") else p
@@ -139,6 +151,11 @@ def complete_consumers(root,anchor,managers,final,sid,result):
            expected_sig=save.sig(final),reader_version="fmsave:0.20.0",schema_version="studio-analysis:8")
     except Exception as e:result["archive_error"]=type(e).__name__
     result["complete"]=result.get("tactics")=="ok" and isinstance(result.get("archive"),dict) and "archive_error" not in result
+    if result.get("complete"):
+        try:
+            from datawatch49 import refresh
+            result["datawatch"]=refresh(root).get("result")
+        except Exception as e:result["datawatch"]="unavailable:"+type(e).__name__
     return result
 
 def finish_consumers(root,base,statepath,bucket,anchor,final,state,key,result):
@@ -199,6 +216,10 @@ def run(root,mode="tick",selection=None,progress=lambda _:None,on_rows=None,sink
         sign=mark(source)
         sigkey=[str(source),sign]
         if not selection and prev.get("observed")==sigkey and prev.get("working") and Path(prev["working"]).is_file():
+            try:
+                from datawatch49 import active,refresh_if_due
+                if active(root) is None:refresh_if_due(root)
+            except Exception:pass
             return {"state":"unchanged","working":prev["working"],"day":prev.get("day"),"source":prev.get("src"),"message":"Kein neuer Spielstand; letzter guter Stand bleibt aktiv."}
         if mode=="tick":
             seen=state.get("observe")
