@@ -42,3 +42,7 @@ Read [setup and public checks](docs/SETUP.md), [architecture](docs/ARCHITECTURE.
 GNU General Public License, version 3 (GPL-3.0-only), for the project's own source code and compatible derived role catalog. External dependencies remain under their respective licenses. See `LICENSE` and `THIRD_PARTY_NOTICES.md`.
 
 This is an independent fan project, not affiliated with or endorsed by Sports Interactive or SEGA. Football Manager and related marks belong to their owners. No game assets are redistributed.
+
+
+## Experimental source update / Experimenteller Quellcode
+[Source preview, provenance and limits](FMSkynet-1.0/README.md)
